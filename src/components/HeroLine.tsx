@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 
 // Helper to shuffle an array
 function shuffle<T>(array: T[]): T[] {
@@ -41,78 +41,18 @@ const HeroLineComponent: React.FC = () => {
   // Shuffle delays for random animation order
   const shuffledDelays = useRef<number[]>(shuffle(baseDelays));
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
-  const reqIds = useRef<number[]>([]);
-  const progresses = useRef<number[]>(pathData.map(() => 0));
-  const times = useRef<number[]>(pathData.map(() => Math.PI / 2));
 
-  // Set initial dasharray/dashoffset
   useEffect(() => {
     pathRefs.current.forEach((path, i) => {
       if (path) {
         const length = path.getTotalLength();
         path.style.strokeDasharray = length.toString();
-        path.style.strokeDashoffset = "0";
+        path.style.strokeDashoffset = length.toString();
+        path.style.animation = `drawLine 2.5s ease forwards`;
+        path.style.animationDelay = `${shuffledDelays.current[i]}s`;
       }
     });
   }, []);
-
-  // Lerp function
-  const lerp = (x: number, y: number, a: number) => x * (1 - a) + y * a;
-
-  // Animate Out (on hover)
-  const animateOut = (i: number) => {
-    if (reqIds.current[i]) {
-      cancelAnimationFrame(reqIds.current[i]);
-      times.current[i] = Math.PI / 2;
-    }
-    progresses.current[i] = 1;
-    times.current[i] = Math.PI / 2;
-    animateOutFrame(i);
-  };
-
-  const animateOutFrame = (i: number) => {
-    const path = pathRefs.current[i];
-    if (!path) return;
-    const length = path.getTotalLength();
-    progresses.current[i] = lerp(progresses.current[i], 0, 0.08);
-    path.style.strokeDashoffset = (length * progresses.current[i]).toString();
-
-    if (progresses.current[i] > 0.01) {
-      reqIds.current[i] = requestAnimationFrame(() => animateOutFrame(i));
-    } else {
-      path.style.strokeDashoffset = length.toString();
-      progresses.current[i] = 0;
-    }
-  };
-
-  // Animate In (on mouse leave)
-  const animateIn = (i: number) => {
-    if (reqIds.current[i]) cancelAnimationFrame(reqIds.current[i]);
-    times.current[i] = Math.PI / 2;
-    animateInFrame(i);
-  };
-
-  const animateInFrame = (i: number) => {
-    const path = pathRefs.current[i];
-    if (!path) return;
-    const length = path.getTotalLength();
-    let progress = progresses.current[i];
-    let time = times.current[i];
-
-    let newProgress = progress + (1 - progress) * 0.08;
-    path.style.strokeDashoffset = (length * (1 - newProgress)).toString();
-
-    progresses.current[i] = newProgress;
-    times.current[i] += 0.2;
-
-    if (progresses.current[i] < 0.99) {
-      reqIds.current[i] = requestAnimationFrame(() => animateInFrame(i));
-    } else {
-      times.current[i] = Math.PI / 2;
-      progresses.current[i] = 1;
-      path.style.strokeDashoffset = "0";
-    }
-  };
 
   return (
     <div className="fixed top-0 left-0 w-screen bg-white p-0 m-0 overflow-x-hidden z-10 mt-24">
@@ -126,12 +66,16 @@ const HeroLineComponent: React.FC = () => {
               fill="rgba(0,0,0,0)"
               stroke={path.stroke}
               strokeWidth="1.5"
-              onMouseEnter={() => animateOut(i)}
-              onMouseLeave={() => animateIn(i)}
-              style={{ cursor: "pointer" }}
             />
           ))}
         </svg>
+        <style>{`
+          @keyframes drawLine {
+            to {
+              stroke-dashoffset: 0;
+            }
+          }
+        `}</style>
       </div>
     </div>
   );
