@@ -37,7 +37,8 @@ const pathData = [
   { d: "M-33.114947,309.331257C106.168824,394.37676,730.363522,209.7626,557.916947,131.259059s159.941987-152.078804,319.12344-57.220359-261.791587,293.973954-58.393063,370.296841s487.192525-236.47011,1148.237729-99.088914", stroke: "#23a0b4" }
 ];
 
-const HeroLineComponent: React.FC = () => {
+type HeroLineComponentProps = { className?: string };
+const HeroLineComponent: React.FC<HeroLineComponentProps> = ({ className }) => {
   // Shuffle delays for random animation order
   const shuffledDelays = useRef<number[]>(shuffle(baseDelays));
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
@@ -55,7 +56,7 @@ const HeroLineComponent: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-screen bg-white p-0 m-0 overflow-x-hidden z-10 mt-24">
+    <div className={className ? className : "fixed top-0 left-0 w-screen bg-white p-0 m-0 overflow-x-hidden z-10 mt-24"}>
       <div className="bg-black w-screen p-0 m-0">
         <svg id="eFiUB30wLJj1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" shapeRendering="geometricPrecision" textRendering="geometricPrecision" width="100vw" height="600" style={{ display: "block" }}>
           {pathData.map((path, i) => (
