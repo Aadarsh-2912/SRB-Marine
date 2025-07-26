@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import Header from '../components/Header';
 import Footer from '../components/Footer';
 import HeroLine from '../components/HeroLine';
-import homeIcon from '../assets/home.png';
+
 
 const AboutUs: React.FC = () => {
   const [topPercent, setTopPercent] = useState(0);
@@ -87,7 +86,7 @@ const AboutUs: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-100">
-      <Header />
+      
       {/* Hero Section */}
       <section className="text-white py-20 pb-32 relative overflow-hidden" style={{ backgroundColor: '#064D51' }}>
         <HeroLine className="absolute left-0 right-0 top-0 w-full h-[300px] -mt-20 z-0" />
@@ -96,7 +95,7 @@ const AboutUs: React.FC = () => {
             <h1 className="text-6xl font-bold mb-5 text-left">About Us</h1>
           </div>
           <div className="flex items-center space-x-3 text-sm opacity-80">
-            <img src={homeIcon} alt="Home" className="w-5 h-4 inline-block mr-1" />
+            <img src="/home.png" alt="Home" className="w-5 h-4 inline-block mr-1" />
             <span>HOME</span>
             <span>{'>'}</span>
             <span>ABOUT</span>
