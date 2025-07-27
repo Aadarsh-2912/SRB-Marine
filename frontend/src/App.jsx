@@ -7,11 +7,15 @@ import Academics from './pages/Academics'
 import Services from './pages/Services'
 import Blog from './pages/Blog'
 import Contact from './pages/Contact'
+import SignupPage from './pages/Signup';
 import LoginPage from './pages/Login';
+import ExamInstructionsPage from './pages/ExamInst';
+import ExamPage from './pages/ExamPage';
+import Submitted from './pages/Submitted';
 
 function AppContent() {
   const location = useLocation();
-  const hideHeader = location.pathname === '/login';
+  const hideHeader = location.pathname === '/signup' || location.pathname === '/login' || location.pathname === '/exam-instructions' || location.pathname === '/exam' || location.pathname === '/submitted';
   return (
     <div className="App">
       {!hideHeader && <Header />}
@@ -22,7 +26,11 @@ function AppContent() {
         <Route path="/services" element={<Services />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/exam-instructions" element={<ExamInstructionsPage />} />
+        <Route path="/exam" element={<ExamPage />} />
+        <Route path="/submitted" element={<Submitted />} />
       </Routes>
     </div>
   )

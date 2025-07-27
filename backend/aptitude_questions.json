@@ -1,0 +1,162 @@
+[
+    {
+        "question": "A train 120 meters long is running at 54 km/hr. In what time will it pass a platform 180 meters long?",
+        "choiceA": "10 sec",
+        "choiceB": "12 sec",
+        "choiceC": "15 sec",
+        "choiceD": "20 sec",
+        "answer": "C"
+    },
+    {
+        "question": "The average of five numbers is 27. If one number is excluded, the average becomes 25. What is the excluded number?",
+        "choiceA": "35",
+        "choiceB": "40",
+        "choiceC": "30",
+        "choiceD": "45",
+        "answer": "B"
+    },
+    {
+        "question": "If a:b = 2:3 and b:c = 4:5, then what is a:c?",
+        "choiceA": "8:15",
+        "choiceB": "2:5",
+        "choiceC": "3:4",
+        "choiceD": "5:8",
+        "answer": "A"
+    },
+    {
+        "question": "What is the compound interest on \u20b910,000 at 10% per annum for 2 years, compounded annually?",
+        "choiceA": "\u20b92,100",
+        "choiceB": "\u20b92,000",
+        "choiceC": "\u20b92,200",
+        "choiceD": "\u20b92,100.50",
+        "answer": "A"
+    },
+    {
+        "question": "A can do a piece of work in 10 days and B in 15 days. In how many days can they complete it together?",
+        "choiceA": "5 days",
+        "choiceB": "6 days",
+        "choiceC": "8 days",
+        "choiceD": "12 days",
+        "answer": "B"
+    },
+    {
+        "question": "A number is increased by 20% and then decreased by 20%. What is the net change?",
+        "choiceA": "4% decrease",
+        "choiceB": "4% increase",
+        "choiceC": "No change",
+        "choiceD": "8% decrease",
+        "answer": "A"
+    },
+    {
+        "question": "The difference between the compound interest and simple interest on \u20b95000 for 2 years at 10% per annum is:",
+        "choiceA": "\u20b950",
+        "choiceB": "\u20b925",
+        "choiceC": "\u20b975",
+        "choiceD": "\u20b9100",
+        "answer": "B"
+    },
+    {
+        "question": "If the ratio of the ages of A and B is 4:5 and the sum of their ages is 36, then what is B's age?",
+        "choiceA": "16",
+        "choiceB": "20",
+        "choiceC": "25",
+        "choiceD": "30",
+        "answer": "B"
+    },
+    {
+        "question": "A can do a work in 18 days and B in 12 days. How long will they take to do it together?",
+        "choiceA": "7.2 days",
+        "choiceB": "6 days",
+        "choiceC": "8 days",
+        "choiceD": "10 days",
+        "answer": "A"
+    },
+    {
+        "question": "What is the average of first five prime numbers?",
+        "choiceA": "5.6",
+        "choiceB": "4.8",
+        "choiceC": "6.2",
+        "choiceD": "5.0",
+        "answer": "A"
+    },
+    {
+        "question": "The price of an article is cut by 20%. To restore to the original price, the new price must be increased by:",
+        "choiceA": "25%",
+        "choiceB": "20%",
+        "choiceC": "15%",
+        "choiceD": "30%",
+        "answer": "A"
+    },
+    {
+        "question": "A man travels 600 km in 8 hours, partly by train and partly by car. If he travels 120 km by train and rest by car, the speed of the car is:",
+        "choiceA": "60 km/h",
+        "choiceB": "80 km/h",
+        "choiceC": "70 km/h",
+        "choiceD": "75 km/h",
+        "answer": "B"
+    },
+    {
+        "question": "If 40% of a number is 120, what is the number?",
+        "choiceA": "280",
+        "choiceB": "300",
+        "choiceC": "320",
+        "choiceD": "400",
+        "answer": "D"
+    },
+    {
+        "question": "In a class, 60% are boys and the rest are girls. If there are 40 girls, how many students are there in total?",
+        "choiceA": "80",
+        "choiceB": "100",
+        "choiceC": "120",
+        "choiceD": "140",
+        "answer": "B"
+    },
+    {
+        "question": "If the perimeter of a square is 40 cm, what is its area?",
+        "choiceA": "100 cm\u00b2",
+        "choiceB": "36 cm\u00b2",
+        "choiceC": "121 cm\u00b2",
+        "choiceD": "144 cm\u00b2",
+        "answer": "A"
+    },
+    {
+        "question": "A shopkeeper sells an article at 20% profit. If the cost price was \u20b9250, what is the selling price?",
+        "choiceA": "\u20b9280",
+        "choiceB": "\u20b9300",
+        "choiceC": "\u20b9270",
+        "choiceD": "\u20b9320",
+        "answer": "B"
+    },
+    {
+        "question": "What is the smallest number which when divided by 12, 18, and 24 leaves remainder 5 in each case?",
+        "choiceA": "365",
+        "choiceB": "173",
+        "choiceC": "77",
+        "choiceD": "77",
+        "answer": "A"
+    },
+    {
+        "question": "How many 4-digit numbers are there which are divisible by 5?",
+        "choiceA": "1800",
+        "choiceB": "2000",
+        "choiceC": "1900",
+        "choiceD": "1000",
+        "answer": "B"
+    },
+    {
+        "question": "If a man earns \u20b92000 in 8 days, how much will he earn in 20 days?",
+        "choiceA": "\u20b94000",
+        "choiceB": "\u20b94500",
+        "choiceC": "\u20b95000",
+        "choiceD": "\u20b92500",
+        "answer": "C"
+    },
+    {
+        "question": "What will come in place of the question mark? 3, 6, 18, 72, ?",
+        "choiceA": "144",
+        "choiceB": "216",
+        "choiceC": "288",
+        "choiceD": "360",
+        "answer": "B"
+    }
+]

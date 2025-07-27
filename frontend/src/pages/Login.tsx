@@ -5,41 +5,30 @@ import { GraduationCap, CreditCard, Lock, Key, HelpCircle, Shield, FileText, Unl
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [name, setName] = useState('');
-  const [dateOfBirth, setDateOfBirth] = useState('');
-  const [countryCode, setCountryCode] = useState('+1');
   const [phoneNumber, setPhoneNumber] = useState('');
-  const [examCode, setExamCode] = useState('');
-  const [rememberMe, setRememberMe] = useState(false);
+  const [countryCode, setCountryCode] = useState('+1');
   const [isUnlocking, setIsUnlocking] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
-  const [isRegistered, setIsRegistered] = useState(false);
-  const [studentId, setStudentId] = useState('');
+  const [showReturnHome, setShowReturnHome] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (isRegistered) {
-      // Handle exam access logic here
-      console.log('Accessing exam for student:', studentId);
-      return;
-    }
-
     setIsLoading(true);
     setError('');
     setSuccess('');
     setIsUnlocking(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/students/signup', {
+      const response = await fetch('http://localhost:5000/api/students/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           name,
-          dateOfBirth,
           phoneNumber,
           countryCode
         })
@@ -48,16 +37,33 @@ const LoginPage: React.FC = () => {
       const data = await response.json();
 
       if (response.ok) {
-        setSuccess(`Registration successful! Your Student ID is: ${data.data.studentId}`);
-        setStudentId(data.data.studentId);
-        setIsRegistered(true);
-        // Don't reset form fields - keep them visible but disabled
+        setSuccess('Login successful! Redirecting to exam instructions...');
+        
+        // Store session data
+        const sessionData = {
+          studentId: data.data.studentId,
+          name: data.data.name,
+          dateOfBirth: data.data.dateOfBirth,
+          phoneNumber: data.data.phoneNumber,
+          countryCode: data.data.countryCode
+        };
+        sessionStorage.setItem('studentSession', JSON.stringify(sessionData));
+        
+        // Redirect to exam instructions after a short delay
+        setTimeout(() => {
+          navigate('/exam-instructions');
+        }, 1500);
+        
+      } else if (response.status === 409 && data.hasAttempted) {
+        // Student has already attempted the exam
+        setError('Student has already attempted the exam');
+        setShowReturnHome(true);
       } else {
-        setError(data.message || 'Registration failed. Please try again.');
+        setError(data.message || 'Login failed. Please check your credentials and try again.');
       }
     } catch (error) {
       setError('Network error. Please check your connection and try again.');
-      console.error('Signup error:', error);
+      console.error('Login error:', error);
     } finally {
       setIsLoading(false);
       // Reset animation after 2 seconds
@@ -104,7 +110,7 @@ const LoginPage: React.FC = () => {
           {/* Login Form */}
           <div className="bg-white py-8 px-6 shadow-sm rounded-lg">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">Student Sign-Up</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Student Login</h2>
               <p className="text-gray-600 text-sm">Please enter your credentials to access the exam portal</p>
             </div>
 
@@ -112,6 +118,16 @@ const LoginPage: React.FC = () => {
             {error && (
               <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
                 {error}
+                {showReturnHome && (
+                  <div className="mt-3">
+                    <button
+                      onClick={() => navigate('/')}
+                      className="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-md transition-colors"
+                    >
+                      Return to Home
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -141,31 +157,7 @@ const LoginPage: React.FC = () => {
                     className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                     placeholder="Enter your full name"
                     required
-                    disabled={isLoading || isRegistered}
-                  />
-                </div>
-              </div>
-
-              {/* Date of Birth */}
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label htmlFor="dateOfBirth" className="block text-sm font-medium text-gray-700">
-                    Date of Birth
-                  </label>
-                </div>
-                <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-gray-400" />
-                  </div>
-                  <input
-                    id="dateOfBirth"
-                    name="dateOfBirth"
-                    type="date"
-                    value={dateOfBirth}
-                    onChange={(e) => setDateOfBirth(e.target.value)}
-                    className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    required
-                    disabled={isLoading || isRegistered}
+                    disabled={isLoading}
                   />
                 </div>
               </div>
@@ -181,7 +173,7 @@ const LoginPage: React.FC = () => {
                       value={countryCode}
                       onChange={(e) => setCountryCode(e.target.value)}
                       className="block w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      disabled={isLoading || isRegistered}
+                      disabled={isLoading}
                     >
                       <option value="+1">+1</option>
                       <option value="+44">+44</option>
@@ -213,11 +205,13 @@ const LoginPage: React.FC = () => {
                       className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                       placeholder="Enter your phone number"
                       required
-                      disabled={isLoading || isRegistered}
+                      disabled={isLoading}
                     />
                   </div>
                 </div>
               </div>
+
+
 
               {/* Submit Button */}
               <div>
@@ -233,13 +227,13 @@ const LoginPage: React.FC = () => {
                       <Lock className="h-5 w-5 text-slate-300 group-hover:text-slate-200 transition-all duration-300" />
                     )}
                   </span>
-                  {isLoading ? 'Registering...' : isRegistered ? 'Access Exam' : 'Register Student'}
+                  {isLoading ? 'Logging in...' : 'Login'}
                 </button>
               </div>
 
               {/* Terms and Policy */}
               <div className="text-center text-xs text-gray-500">
-                By registering, you agree to our{' '}
+                By logging in, you agree to our{' '}
                 <a href="#" className="text-blue-600 hover:text-blue-500">
                   Terms of Service
                 </a>{' '}
@@ -249,6 +243,19 @@ const LoginPage: React.FC = () => {
                 </a>
               </div>
             </form>
+
+            {/* Signup Link */}
+            <div className="mt-6 text-center">
+              <p className="text-sm text-gray-600">
+                Don't have an account?{' '}
+                <button 
+                  onClick={() => navigate('/signup')} 
+                  className="text-blue-600 hover:text-blue-500 font-medium underline"
+                >
+                  Sign up
+                </button>
+              </p>
+            </div>
           </div>
         </div>
       </main>
@@ -281,4 +288,4 @@ const LoginPage: React.FC = () => {
   );
 };
 
-export default LoginPage;
+export default LoginPage; 

@@ -4,8 +4,10 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
-const { initializeDatabase, testConnection } = require('./database');
+const { initializeDatabase, testConnection, seedQuestions } = require('./database');
 const studentsRoutes = require('./routes/students');
+const questionsRoutes = require('./routes/questions');
+const resultsRoutes = require('./routes/results');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -44,8 +46,10 @@ app.get('/health', (req, res) => {
   });
 });
 
-// API routes
-app.use('/api/students', studentsRoutes);
+            // API routes
+            app.use('/api/students', studentsRoutes);
+            app.use('/api/questions', questionsRoutes);
+            app.use('/api/results', resultsRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {
@@ -66,32 +70,36 @@ app.use((error, req, res, next) => {
   });
 });
 
-// Initialize database and start server
-const startServer = async () => {
-  try {
-    // Test database connection
-    const isConnected = await testConnection();
-    if (!isConnected) {
-      console.error('Failed to connect to database. Exiting...');
-      process.exit(1);
-    }
+            // Initialize database and start server
+            const startServer = async () => {
+              try {
+                // Test database connection
+                const isConnected = await testConnection();
+                if (!isConnected) {
+                  console.error('Failed to connect to database. Exiting...');
+                  process.exit(1);
+                }
 
-    // Initialize database tables
-    await initializeDatabase();
+                // Initialize database tables
+                await initializeDatabase();
 
-    // Start server
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running on port ${PORT}`);
-      console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`🔗 Health check: http://localhost:${PORT}/health`);
-      console.log(`📚 API docs: http://localhost:${PORT}/api/students`);
-    });
+                // Seed questions from JSON file
+                await seedQuestions();
 
-  } catch (error) {
-    console.error('Failed to start server:', error);
-    process.exit(1);
-  }
-};
+                // Start server
+                app.listen(PORT, () => {
+                  console.log(`🚀 Server running on port ${PORT}`);
+                  console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
+                  console.log(`🔗 Health check: http://localhost:${PORT}/health`);
+                  console.log(`📚 API docs: http://localhost:${PORT}/api/students`);
+                  console.log(`❓ Questions API: http://localhost:${PORT}/api/questions`);
+                });
+
+              } catch (error) {
+                console.error('Failed to start server:', error);
+                process.exit(1);
+              }
+            };
 
 // Handle graceful shutdown
 process.on('SIGTERM', () => {

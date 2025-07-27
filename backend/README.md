@@ -1,129 +1,101 @@
 # SRB Marine Exam Portal Backend
 
-Backend API for the SRB Marine Exam Portal with NeonDB integration.
+This is the backend API for the SRB Marine Exam Portal, built with Node.js, Express, and PostgreSQL (NeonDB).
 
 ## Features
 
-- Student registration with unique ID generation
-- NeonDB PostgreSQL database integration
-- Input validation and error handling
-- Rate limiting and security middleware
-- RESTful API endpoints
+- **Student Registration**: Register students with unique IDs
+- **Question Management**: Store and retrieve exam questions from database
+- **Exam Results**: Calculate and store exam results with detailed analytics
+- **Session Management**: Handle student sessions
+- **Security**: Rate limiting, CORS, and input validation
+- **Database**: PostgreSQL with NeonDB for cloud hosting
+
+## Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+- NeonDB account (free tier available)
 
 ## Setup Instructions
 
-### 1. Install Dependencies
+### 1. Create NeonDB Database
 
-```bash
-cd backend
-npm install
-```
+1. Go to [NeonDB](https://neon.tech) and create a free account
+2. Create a new project
+3. Copy the connection string from your project dashboard
+4. The connection string will look like:
+   ```
+   postgresql://username:password@host:port/database
+   ```
 
 ### 2. Environment Configuration
 
-Copy the environment example file and configure your variables:
+1. Copy the `.env.example` file to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Update the `.env` file with your NeonDB connection string:
+   ```env
+   # Server Configuration
+   PORT=5000
+   NODE_ENV=development
+
+   # NeonDB Configuration
+   DATABASE_URL=postgresql://username:password@host:port/database
+
+   # JWT Configuration (for future authentication)
+   JWT_SECRET=your-super-secret-jwt-key-here
+   JWT_EXPIRES_IN=24h
+
+   # CORS Configuration
+   FRONTEND_URL=http://localhost:5173
+   ```
+
+### 3. Install Dependencies
 
 ```bash
-cp env.example .env
+npm install
 ```
-
-Edit `.env` with your configuration:
-
-```env
-# Server Configuration
-PORT=5000
-NODE_ENV=development
-
-# NeonDB Configuration
-DATABASE_URL=postgresql://username:password@host:port/database
-
-# JWT Configuration (for future authentication)
-JWT_SECRET=your-super-secret-jwt-key-here
-JWT_EXPIRES_IN=24h
-
-# CORS Configuration
-FRONTEND_URL=http://localhost:5173
-```
-
-### 3. NeonDB Setup
-
-1. Create a NeonDB account at [neon.tech](https://neon.tech)
-2. Create a new project
-3. Copy the connection string to your `.env` file
-4. The database tables will be created automatically on first run
 
 ### 4. Start the Server
 
 ```bash
-# Development mode
+# Development mode with auto-restart
 npm run dev
 
 # Production mode
 npm start
 ```
 
+The server will automatically:
+- Connect to your NeonDB database
+- Create the necessary tables (students, questions)
+- Seed the questions from the `aptitude_questions.json` file
+
 ## API Endpoints
 
-### Student Registration
+### Students
+- `POST /api/students/signup` - Register a new student
+- `GET /api/students` - Get all students (admin)
+- `GET /api/students/:studentId` - Get student by ID
 
-**POST** `/api/students/signup`
+### Questions
+- `GET /api/questions` - Get all questions (limited to 20)
+- `GET /api/questions/:id` - Get question by ID
 
-Register a new student with auto-generated student ID.
+### Results
+- `POST /api/results/submit` - Submit exam results
+- `GET /api/results/student/:studentId` - Get results for a specific student
+- `GET /api/results/all` - Get all exam results (admin)
 
-**Request Body:**
-```json
-{
-  "name": "John Doe",
-  "dateOfBirth": "1995-05-15",
-  "phoneNumber": "1234567890",
-  "countryCode": "+1"
-}
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "Student registered successfully",
-  "data": {
-    "studentId": "20250001",
-    "name": "John Doe",
-    "dateOfBirth": "1995-05-15",
-    "phoneNumber": "1234567890",
-    "countryCode": "+1",
-    "createdAt": "2025-01-15T10:30:00Z"
-  }
-}
-```
-
-### Get All Students
-
-**GET** `/api/students`
-
-Retrieve all registered students (for admin purposes).
-
-### Get Student by ID
-
-**GET** `/api/students/:studentId`
-
-Retrieve a specific student by their student ID.
-
-## Student ID Generation
-
-Student IDs are automatically generated with the format: `YYYY####`
-
-- **YYYY**: Current year (e.g., 2025)
-- **####**: Sequential number starting from 0001
-
-Examples:
-- First student in 2025: `20250001`
-- Second student in 2025: `20250002`
-- etc.
+### Health Check
+- `GET /health` - Server health status
 
 ## Database Schema
 
 ### Students Table
-
 ```sql
 CREATE TABLE students (
   id SERIAL PRIMARY KEY,
@@ -137,70 +109,90 @@ CREATE TABLE students (
 );
 ```
 
-## Validation Rules
+### Questions Table
+```sql
+CREATE TABLE questions (
+  id SERIAL PRIMARY KEY,
+  question TEXT NOT NULL,
+  choice_a TEXT NOT NULL,
+  choice_b TEXT NOT NULL,
+  choice_c TEXT NOT NULL,
+  choice_d TEXT NOT NULL,
+  answer VARCHAR(1) NOT NULL CHECK (answer IN ('A', 'B', 'C', 'D')),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
 
-- **Name**: Minimum 2 characters
-- **Date of Birth**: Must be a valid date and not in the future
-- **Phone Number**: Minimum 7 characters
-- **Country Code**: Must be provided
-- **Duplicate Check**: Phone number + country code combination must be unique
+### Exam Results Table
+```sql
+CREATE TABLE exam_results (
+  id SERIAL PRIMARY KEY,
+  student_id VARCHAR(20) NOT NULL,
+  student_name VARCHAR(255) NOT NULL,
+  phone_number VARCHAR(20) NOT NULL,
+  date_of_birth DATE NOT NULL,
+  exam_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  marks_obtained INTEGER NOT NULL,
+  total_marks INTEGER NOT NULL DEFAULT 20,
+  percentage DECIMAL(5,2) NOT NULL,
+  answers JSONB NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
+);
+```
+
+## Student ID Format
+
+Student IDs are generated in the format: `YYYY####`
+- `YYYY` = Current year
+- `####` = Sequential number (0001, 0002, etc.)
+
+Example: `20250001`, `20250002`
 
 ## Error Handling
 
-The API returns consistent error responses:
-
-```json
-{
-  "success": false,
-  "message": "Error description"
-}
-```
-
-Common HTTP status codes:
-- `400`: Bad Request (validation errors)
-- `409`: Conflict (duplicate phone number)
-- `500`: Internal Server Error
+The API includes comprehensive error handling:
+- Input validation
+- Database connection errors
+- Duplicate phone number detection
+- Invalid date formats
+- Missing required fields
 
 ## Security Features
 
-- Helmet.js for security headers
-- Rate limiting (100 requests per 15 minutes per IP)
-- CORS configuration
-- Input validation and sanitization
-- SQL injection prevention with parameterized queries
+- **Rate Limiting**: 100 requests per 15 minutes per IP
+- **CORS**: Configured for frontend origin
+- **Helmet**: Security headers
+- **Input Validation**: All inputs are validated
+- **SQL Injection Protection**: Parameterized queries
 
 ## Development
 
-### Scripts
+### Adding New Questions
 
-- `npm start`: Start production server
-- `npm run dev`: Start development server with nodemon
-- `npm test`: Run tests (to be implemented)
+1. Add questions to `aptitude_questions.json`
+2. Restart the server - questions will be automatically seeded
 
-### Health Check
+### Database Migrations
 
-**GET** `/health`
+For production, consider using a migration tool like `node-pg-migrate` for database schema changes.
 
-Check if the API is running and database is connected.
+## Troubleshooting
 
-## Frontend Integration
+### Connection Issues
+- Verify your NeonDB connection string
+- Check if your IP is whitelisted (if required)
+- Ensure SSL is properly configured
 
-Update your frontend to call the signup endpoint:
+### Question Seeding Issues
+- Check if the `aptitude_questions.json` file exists
+- Verify JSON format is valid
+- Check database permissions
 
-```javascript
-const response = await fetch('http://localhost:5000/api/students/signup', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    name: 'John Doe',
-    dateOfBirth: '1995-05-15',
-    phoneNumber: '1234567890',
-    countryCode: '+1'
-  })
-});
+### Port Conflicts
+- Change the PORT in `.env` if 5000 is already in use
 
-const data = await response.json();
-console.log(data.data.studentId); // Generated student ID
-``` 
+## License
+
+MIT License 

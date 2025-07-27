@@ -1,7 +1,5 @@
 import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import FacebookIcon from '../assets/Facebook.svg';
-import InstagramIcon from '../assets/Instagram.svg';
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -17,8 +15,8 @@ const Header: React.FC = () => {
       <div className="py-2 text-xs text-teal-800" style={{ backgroundColor: '#EBF7F5' }}>
         <div className="max-w-6xl mx-auto px-5 flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <img src={FacebookIcon} alt="Facebook" className="w-5 h-5" />
-            <img src={InstagramIcon} alt="Instagram" className="w-5 h-5" />
+            <img src="/Facebook.svg" alt="Facebook" className="w-5 h-5" />
+            <img src="/Instagram.svg" alt="Instagram" className="w-5 h-5" />
           </div>
           <div className="flex justify-end space-x-5">
             <span>info@nexaroma.com</span>
@@ -88,12 +86,9 @@ const Header: React.FC = () => {
             </li>
           </ul>
           <div className="flex items-center space-x-4">
-            <span className="text-sm">EN</span>
-            <span className="text-sm">|</span>
-            <button className="px-4 py-2 text-s hover:bg-white hover:text-teal-800 transition-all" onClick={() => navigate('/login')}>
+            <button className="px-4 py-2 text-s hover:bg-white hover:text-teal-800 transition-all" onClick={() => navigate('/signup')}>
               Exam Portal
             </button>
-            <button className="text-lg">🔍</button>
           </div>
         </div>
       </nav>
