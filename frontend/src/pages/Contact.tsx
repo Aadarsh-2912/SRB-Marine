@@ -1,166 +1,215 @@
-import React from 'react';
+import React, { useState } from 'react';
+import HeroLine from '../components/HeroLine';
+import Footer from '../components/HomePage/HomeFooter';
 
 const Contact: React.FC = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Form submitted:', formData);
+    // Handle form submission here
+  };
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-6xl mx-auto px-5 py-12">
-        <h1 className="text-4xl font-bold text-gray-900 mb-8">Contact Us</h1>
-        
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="bg-white rounded-lg shadow-md p-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Get in Touch</h2>
-            <p className="text-gray-600 mb-8">
-              Ready to discuss your maritime needs? Contact our team of experts for personalized solutions and support.
-            </p>
-            
-            <div className="space-y-6">
-              <div className="flex items-start space-x-4">
-                <div className="bg-teal-100 p-3 rounded-full">
-                  <span className="text-teal-600 text-xl">📍</span>
+    <div className="min-h-screen bg-gray-50 text-left">
+
+      {/* Hero Section */}
+      <section className="text-white py-20 pb-32 relative overflow-hidden" style={{ backgroundColor: '#064D51' }}>
+        <HeroLine className="absolute left-0 right-0 top-0 w-full h-[300px] -mt-20 z-0" />
+        <div className="max-w-6xl mx-auto px-5 relative z-10 flex justify-between items-center">
+          <div>
+            <h1 className="text-6xl font-bold mb-5 text-left">Contact Us</h1>
+          </div>
+          <div className="flex items-center space-x-3 text-sm opacity-80">
+            <img src="/home.png" alt="Home" className="w-5 h-4 inline-block mr-1" />
+            <span>HOME</span>
+            <span>{'>'}</span>
+            <span>CONTACT</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content */}
+      <main className="py-20">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            {/* Left Column - Contact Info */}
+            <div className="animate-slideInLeft">
+              <div className="mb-8">
+                <h6 className="text-red-500 text-xs font-bold tracking-wider mb-3 uppercase">CONTACT</h6>
+                <h2 className="text-5xl font-bold text-gray-800 mb-6 leading-tight">Get In Touch</h2>
+                <p className="text-gray-600 text-base leading-relaxed mb-8">
+                  Sem facilisis purus mauris elit enim sagittis, eleifend. Vulputate hac ridiculus placerat 
+                  elementum arcu dui ut enim. Id ac eros libero suscipit nibh quam tortor. Vel orci, donec 
+                  feugiat nullam euismod sapien magna et vitae. Sem facilisis purus mauris elit enim sagittis
+                </p>
+              </div>
+
+              {/* Contact Details */}
+              <div className="space-y-6 mb-8">
+                <div className="transform hover:translate-x-2 transition-transform duration-300">
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">ADDRESS</h6>
+                  <p className="text-gray-800 font-semibold text-lg">50A - Wetland Avenue Coastline Boulevard, NY USA</p>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Address</h3>
-                  <p className="text-gray-600">123 Maritime Drive<br />Port City, PC 12345<br />United States</p>
+
+                <div className="transform hover:translate-x-2 transition-transform duration-300">
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">PHONE</h6>
+                  <p className="text-gray-800 font-semibold text-lg">021 3456 768</p>
+                </div>
+
+                <div className="transform hover:translate-x-2 transition-transform duration-300">
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">EMAIL</h6>
+                  <p className="text-gray-800 font-semibold text-lg">support@howard.com</p>
                 </div>
               </div>
-              
-              <div className="flex items-start space-x-4">
-                <div className="bg-teal-100 p-3 rounded-full">
-                  <span className="text-teal-600 text-xl">📞</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Phone</h3>
-                  <p className="text-gray-600">+1 (555) 123-4567</p>
-                  <p className="text-gray-600">+1 (555) 987-6543</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start space-x-4">
-                <div className="bg-teal-100 p-3 rounded-full">
-                  <span className="text-teal-600 text-xl">✉️</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Email</h3>
-                  <p className="text-gray-600">info@srbmarine.com</p>
-                  <p className="text-gray-600">support@srbmarine.com</p>
+
+              {/* Social Media */}
+              <div className="mb-8">
+                <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-4 uppercase">FOLLOW US</h6>
+                <div className="flex space-x-4">
+                  <a href="#" className="text-gray-600 hover:text-teal-600 transition-colors duration-300 transform hover:scale-125">📘</a>
+                  <a href="#" className="text-gray-600 hover:text-teal-600 transition-colors duration-300 transform hover:scale-125">🐦</a>
+                  <a href="#" className="text-gray-600 hover:text-teal-600 transition-colors duration-300 transform hover:scale-125">📷</a>
+                  <a href="#" className="text-gray-600 hover:text-teal-600 transition-colors duration-300 transform hover:scale-125">📺</a>
                 </div>
               </div>
-              
-              <div className="flex items-start space-x-4">
-                <div className="bg-teal-100 p-3 rounded-full">
-                  <span className="text-teal-600 text-xl">🕒</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-gray-900">Business Hours</h3>
-                  <p className="text-gray-600">Monday - Friday: 8:00 AM - 6:00 PM</p>
-                  <p className="text-gray-600">Saturday: 9:00 AM - 2:00 PM</p>
-                  <p className="text-gray-600">Sunday: Closed</p>
-                </div>
+
+              {/* Map Placeholder */}
+              <div className="bg-gray-300 rounded-lg h-64 w-full animate-fadeIn animation-delay-1000"></div>
+            </div>
+
+            {/* Right Column - Contact Form */}
+            <div className="animate-slideInRight">
+              {/* Map Placeholder */}
+              <div className="bg-gray-300 rounded-lg h-64 w-full mb-8 animate-fadeIn"></div>
+
+              {/* Contact Form */}
+              <div className="bg-gray-50 p-8 rounded-lg shadow-lg">
+                <h3 className="text-3xl font-bold text-gray-800 mb-4">Send Us Message</h3>
+                <p className="text-gray-600 text-sm mb-6">
+                  Metus sed Duis aliquet amet ultrices faucibus mauris alito
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="transform focus-within:scale-105 transition-transform duration-300">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-300"
+                      required
+                    />
+                  </div>
+
+                  <div className="transform focus-within:scale-105 transition-transform duration-300">
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-300"
+                      required
+                    />
+                  </div>
+
+                  <div className="transform focus-within:scale-105 transition-transform duration-300">
+                    <textarea
+                      name="message"
+                      placeholder="Message"
+                      rows={5}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all duration-300 resize-none"
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="bg-teal-600 text-white px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-wide hover:bg-teal-700 transition-all duration-300 transform hover:scale-105 hover:shadow-lg"
+                  >
+                    SEND MESSAGE
+                  </button>
+                </form>
               </div>
             </div>
           </div>
-          
-          {/* Contact Form */}
-          <div className="bg-white rounded-lg shadow-md p-8">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-6">Send us a Message</h2>
-            <form className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="firstName" className="block text-sm font-medium text-gray-700 mb-2">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    id="firstName"
-                    name="firstName"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                    placeholder="Enter your first name"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="lastName" className="block text-sm font-medium text-gray-700 mb-2">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    id="lastName"
-                    name="lastName"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                    placeholder="Enter your last name"
-                  />
-                </div>
-              </div>
-              
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  placeholder="Enter your email address"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  placeholder="Enter your phone number"
-                />
-              </div>
-              
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-gray-700 mb-2">
-                  Subject
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                >
-                  <option value="">Select a subject</option>
-                  <option value="general">General Inquiry</option>
-                  <option value="services">Services Information</option>
-                  <option value="academics">Academic Programs</option>
-                  <option value="support">Technical Support</option>
-                  <option value="partnership">Partnership Opportunities</option>
-                </select>
-              </div>
-              
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows={5}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                  placeholder="Enter your message"
-                ></textarea>
-              </div>
-              
-              <button
-                type="submit"
-                className="w-full bg-teal-600 text-white py-3 px-6 rounded-lg hover:bg-teal-700 transition-colors font-medium"
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
         </div>
-      </div>
+      </main>
+
+      <Footer />
+
+      {/* Custom CSS for animations */}
+      <style>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slideInLeft {
+          from { 
+            opacity: 0; 
+            transform: translateX(-50px); 
+          }
+          to { 
+            opacity: 1; 
+            transform: translateX(0); 
+          }
+        }
+        
+        @keyframes slideInRight {
+          from { 
+            opacity: 0; 
+            transform: translateX(50px); 
+          }
+          to { 
+            opacity: 1; 
+            transform: translateX(0); 
+          }
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 1s ease-out;
+        }
+        
+        .animate-slideInLeft {
+          animation: slideInLeft 0.8s ease-out;
+        }
+        
+        .animate-slideInRight {
+          animation: slideInRight 0.8s ease-out;
+        }
+        
+        .animation-delay-300 {
+          animation-delay: 0.3s;
+        }
+        
+        .animation-delay-500 {
+          animation-delay: 0.5s;
+        }
+        
+        .animation-delay-1000 {
+          animation-delay: 1s;
+        }
+      `}</style>
     </div>
   );
 };
 
-export default Contact; 
+export default Contact;

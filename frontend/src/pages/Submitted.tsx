@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { GraduationCap, Home, Check } from 'lucide-react';
+import { Home, Check } from 'lucide-react';
 
 const Submitted: React.FC = () => {
   const [showContent, setShowContent] = useState(false);
@@ -10,9 +10,15 @@ const Submitted: React.FC = () => {
     const timer1 = setTimeout(() => setShowStars(true), 200);
     const timer2 = setTimeout(() => setShowContent(true), 800);
     
+    // Auto redirect to home after 3 seconds
+    const redirectTimer = setTimeout(() => {
+      handleReturnHome();
+    }, 3000);
+    
     return () => {
       clearTimeout(timer1);
       clearTimeout(timer2);
+      clearTimeout(redirectTimer);
     };
   }, []);
 

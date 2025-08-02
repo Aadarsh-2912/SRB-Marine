@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { GraduationCap, ChevronLeft, ChevronRight, Flag, Eye, Calculator, X } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { GraduationCap, ChevronLeft, ChevronRight, Flag, Eye, Calculator, X, AlertTriangle, Lock } from 'lucide-react';
 
 interface Question {
   id: number;
@@ -14,6 +14,18 @@ interface Question {
   selectedAnswer?: string;
 }
 
+interface Toast {
+  id: string;
+  type: 'warning' | 'error' | 'success';
+  message: string;
+  duration?: number;
+  actions?: {
+    label: string;
+    onClick: () => void;
+    variant?: 'primary' | 'secondary' | 'danger';
+  }[];
+}
+
 const ExamPage: React.FC = () => {
   const [currentQuestion, setCurrentQuestion] = useState(1);
   const [timeRemaining, setTimeRemaining] = useState(1200);
@@ -26,8 +38,198 @@ const ExamPage: React.FC = () => {
   const [calculatorDisplay, setCalculatorDisplay] = useState('0');
   const [calculatorMemory, setCalculatorMemory] = useState(0);
   const [calculatorHistory, setCalculatorHistory] = useState<string[]>([]);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [refreshCount, setRefreshCount] = useState(0);
+  const [showNavigationWarning, setShowNavigationWarning] = useState(false);
+  const [isLeavingPage, setIsLeavingPage] = useState(false);
+  const [isShowingNavigationWarning, setIsShowingNavigationWarning] = useState(false);
+  const [isSubmittingExam, setIsSubmittingExam] = useState(false);
+  const [tabSwitchCount, setTabSwitchCount] = useState(0);
+  const tabSwitchCountRef = useRef(0);
+  const beforeUnloadHandlerRef = useRef<((e: BeforeUnloadEvent) => any) | null>(null);
 
   const [questionStates, setQuestionStates] = useState(questions);
+
+  // Add toast function
+  const addToast = (type: Toast['type'], message: string, duration: number = 5000, actions?: Toast['actions']) => {
+    const id = Date.now().toString();
+    const newToast: Toast = { id, type, message, duration, actions };
+    setToasts(prev => [...prev, newToast]);
+    
+    // Only auto-remove if no actions are provided
+    if (!actions) {
+      setTimeout(() => {
+        setToasts(prev => prev.filter(toast => toast.id !== id));
+      }, duration);
+    }
+  };
+
+  // Remove toast function
+  const removeToast = (id: string) => {
+    setToasts(prev => prev.filter(toast => toast.id !== id));
+  };
+
+  // Lock navigation and prevent leaving exam page
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      // Allow submission if user is intentionally submitting exam
+      if (isSubmittingExam) {
+        return undefined;
+      }
+      
+      const currentRefreshCount = parseInt(sessionStorage.getItem('examRefreshCount') || '0');
+      
+      if (currentRefreshCount === 0) {
+        // First refresh - show warning
+        e.preventDefault();
+        e.returnValue = 'Do not refresh!! Your exam will be submitted on the refresh.';
+        return e.returnValue;
+      } else if (currentRefreshCount === 1) {
+        // Second refresh - submit exam
+        sessionStorage.setItem('examRefreshCount', '2');
+        // The exam will be submitted when the page reloads
+      } else {
+        // Any other attempt to leave the page - prevent browser popup completely
+        // Don't set returnValue to prevent browser popup
+        e.preventDefault();
+        return undefined;
+      }
+    };
+    
+    // Store reference to the handler
+    beforeUnloadHandlerRef.current = handleBeforeUnload;
+
+
+
+    // Prevent navigation using browser back/forward buttons
+    const handlePopState = (e: PopStateEvent) => {
+      e.preventDefault();
+      // Push the current state back to prevent navigation
+      window.history.pushState(null, '', window.location.href);
+      
+      // Show custom navigation warning modal only if not already showing
+      if (!isShowingNavigationWarning) {
+        setIsShowingNavigationWarning(true);
+        setIsLeavingPage(true);
+      }
+    };
+
+    // Prevent context menu (right-click)
+    const handleContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+      addToast('warning', 'Right-click is disabled during the exam. Please use the exam controls.', 2000);
+    };
+
+    // Prevent keyboard shortcuts for navigation
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Prevent F5, Ctrl+R, Ctrl+Shift+R, Ctrl+U, F12, Ctrl+Shift+I
+      if (
+        e.key === 'F5' ||
+        (e.ctrlKey && e.key === 'r') ||
+        (e.ctrlKey && e.shiftKey && e.key === 'R') ||
+        (e.ctrlKey && e.key === 'u') ||
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && e.key === 'I')
+      ) {
+        e.preventDefault();
+        addToast('warning', 'This action is not allowed during the exam. Your exam will be submitted if you continue.', 3000);
+      }
+    };
+
+    // Prevent drag and drop
+    const handleDragStart = (e: DragEvent) => {
+      e.preventDefault();
+    };
+
+    // Prevent text selection
+    const handleSelectStart = (e: Event) => {
+      e.preventDefault();
+    };
+
+    // Prevent visibility change (tab switching)
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        tabSwitchCountRef.current += 1;
+        const newCount = tabSwitchCountRef.current;
+        setTabSwitchCount(newCount);
+        
+        if (newCount >= 3) {
+          // Submit exam after 3 tab switches
+          addToast('error', 'Exam submitted due to excessive tab switching. Redirecting...', 3000);
+          setTimeout(() => {
+            handleSubmitExam();
+          }, 2000);
+        } else {
+          const remainingSwitches = 3 - newCount;
+          addToast('warning', `Tab switching detected! ${remainingSwitches} more switches will submit your exam.`, 4000);
+        }
+      }
+    };
+
+
+
+    // Set initial refresh count if not set
+    if (!sessionStorage.getItem('examRefreshCount')) {
+      sessionStorage.setItem('examRefreshCount', '0');
+    }
+
+    // Check if this is a refresh by looking for a flag we set
+    const isRefresh = sessionStorage.getItem('examPageLoaded');
+    if (isRefresh) {
+      // This is a refresh
+      const currentRefreshCount = parseInt(sessionStorage.getItem('examRefreshCount') || '0');
+      const newRefreshCount = currentRefreshCount + 1;
+      sessionStorage.setItem('examRefreshCount', newRefreshCount.toString());
+      
+      if (currentRefreshCount === 0) {
+        // First refresh
+        addToast('warning', 'Warning: Your exam will be automatically submitted on the next refresh!', 8000);
+        setRefreshCount(1);
+      } else if (currentRefreshCount === 1) {
+        // Second refresh - show warning and store flag to submit on next load
+        addToast('warning', 'Final warning: Your exam will be submitted on the next refresh!', 5000);
+        sessionStorage.setItem('submitOnLoad', 'true');
+      }
+    } else {
+      // This is the initial load
+      sessionStorage.setItem('examPageLoaded', 'true');
+    }
+
+    // Push initial state to prevent back navigation
+    window.history.pushState(null, '', window.location.href);
+
+    // Add all event listeners
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('contextmenu', handleContextMenu);
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('dragstart', handleDragStart);
+    document.addEventListener('selectstart', handleSelectStart);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      if (beforeUnloadHandlerRef.current) {
+        window.removeEventListener('beforeunload', beforeUnloadHandlerRef.current);
+      }
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('contextmenu', handleContextMenu);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('dragstart', handleDragStart);
+      document.removeEventListener('selectstart', handleSelectStart);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
+
+  // Cleanup session storage when component unmounts
+  useEffect(() => {
+    return () => {
+      // Only clear if user navigates away (not on refresh)
+      if (!sessionStorage.getItem('examPageLoaded')) {
+        sessionStorage.removeItem('examRefreshCount');
+        sessionStorage.removeItem('examPageLoaded');
+      }
+    };
+  }, []);
 
   // Fetch student data from session storage and questions from API
   useEffect(() => {
@@ -78,7 +280,21 @@ const ExamPage: React.FC = () => {
   // Timer effect
   useEffect(() => {
     const timer = setInterval(() => {
-      setTimeRemaining(prev => prev > 0 ? prev - 1 : 0);
+      setTimeRemaining(prev => {
+        if (prev > 0) {
+          return prev - 1;
+        } else {
+          // Time's up - auto submit exam
+          addToast('warning', 'Time is up! Submitting exam automatically...', 2000);
+          setTimeout(() => {
+            addToast('error', 'Exam submitted due to time expiration. Redirecting...', 3000);
+            setTimeout(() => {
+              handleSubmitExam();
+            }, 2000);
+          }, 2000);
+          return 0;
+        }
+      });
     }, 1000);
 
     return () => clearInterval(timer);
@@ -118,6 +334,18 @@ const ExamPage: React.FC = () => {
     setSelectedAnswer(question?.selectedAnswer || '');
   };
 
+  const handleQuestionClick = (questionNumber: number) => {
+    const question = questionStates.find(q => q.id === questionNumber);
+    
+    // Only allow navigation to answered questions
+    if (!question?.answered) {
+      addToast('warning', 'You can only navigate to questions that have been answered.', 3000);
+      return;
+    }
+    
+    navigateToQuestion(questionNumber);
+  };
+
   const handlePrevious = () => {
     if (currentQuestion > 1) {
       navigateToQuestion(currentQuestion - 1);
@@ -125,12 +353,24 @@ const ExamPage: React.FC = () => {
   };
 
   const handleNext = () => {
+    // Check if current question is answered
+    const currentQuestionData = questionStates.find(q => q.id === currentQuestion);
+    if (!currentQuestionData?.answered) {
+      addToast('warning', 'Please answer the current question before proceeding to the next one.', 3000);
+      return;
+    }
+    
     if (currentQuestion < 20) {
       navigateToQuestion(currentQuestion + 1);
     }
   };
 
   const handleSubmitExam = async () => {
+    // Remove beforeunload event listener to prevent browser popup
+    if (beforeUnloadHandlerRef.current) {
+      window.removeEventListener('beforeunload', beforeUnloadHandlerRef.current);
+    }
+    
     try {
       // Prepare answers object
       const answers = {};
@@ -143,7 +383,8 @@ const ExamPage: React.FC = () => {
       // Get student data from session
       const sessionData = sessionStorage.getItem('studentSession');
       if (!sessionData) {
-        alert('Session data not found. Please login again.');
+        // Redirect to login if session not found
+        window.location.href = '/login';
         return;
       }
 
@@ -173,17 +414,34 @@ const ExamPage: React.FC = () => {
         // Navigate to submitted page
         window.location.href = '/submitted';
       } else {
-        alert('Failed to submit exam. Please try again.');
+        // Redirect to submitted page even if there's an error
+        window.location.href = '/submitted';
       }
     } catch (error) {
       console.error('Error submitting exam:', error);
-      alert('Network error. Please check your connection and try again.');
+      // Redirect to submitted page even if there's an error
+      window.location.href = '/submitted';
     }
   };
 
+  // Handle submission on load after second refresh
+  useEffect(() => {
+    const submitOnLoad = sessionStorage.getItem('submitOnLoad');
+    if (submitOnLoad === 'true') {
+      addToast('warning', 'Submitting exam due to page refresh...', 2000);
+      sessionStorage.removeItem('submitOnLoad');
+      setTimeout(() => {
+        addToast('error', 'Exam submitted due to page refresh. Redirecting...', 3000);
+        setTimeout(() => {
+          handleSubmitExam();
+        }, 2000);
+      }, 2000);
+    }
+  }, []);
+
   const getQuestionStatus = (question: Question) => {
-    if (question.answered) return 'answered';
     if (question.flagged) return 'flagged';
+    if (question.answered) return 'answered';
     return 'unanswered';
   };
 
@@ -299,10 +557,19 @@ const ExamPage: React.FC = () => {
             <div className="flex items-center space-x-2">
               <img src="/SRB-Marine-1001.png" alt="SRB Marine Logo" className="h-6 w-6 sm:h-8 sm:w-8" />
               <span className="text-base sm:text-xl font-semibold text-white">SRB Marine Examination</span>
+              <div className="flex items-center space-x-1 ml-2 px-2 py-1 bg-yellow-600 rounded-full">
+                <Lock className="h-3 w-3 text-white" />
+                <span className="text-xs text-white font-medium">LOCKED</span>
+              </div>
             </div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center space-y-1 sm:space-y-0 sm:space-x-4 text-xs sm:text-sm">
               <span className="text-white">Student ID: {studentData.studentId}</span>
               <span className="text-white">{studentData.name}</span>
+              {tabSwitchCount > 0 && (
+                <div className="flex items-center space-x-1 px-2 py-1 bg-red-600 rounded-full">
+                  <span className="text-xs text-white font-medium">TAB SWITCHES: {tabSwitchCount}/3</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -326,8 +593,13 @@ const ExamPage: React.FC = () => {
                     })}</p>
                   </div>
                   <div className="text-right">
-                    <div className="text-xl sm:text-2xl font-bold text-gray-900">{formatTime(timeRemaining)}</div>
+                    <div className={`text-xl sm:text-2xl font-bold ${timeRemaining <= 300 ? 'text-red-600' : 'text-gray-900'}`}>
+                      {formatTime(timeRemaining)}
+                    </div>
                     <div className="text-xs text-gray-500">Time Remaining</div>
+                    {timeRemaining <= 300 && (
+                      <div className="text-xs text-red-600 font-medium mt-1">⚠️ Time is running out!</div>
+                    )}
                   </div>
                 </div>
                 
@@ -339,6 +611,13 @@ const ExamPage: React.FC = () => {
                   <div>
                     <span className="font-medium">Instructions: </span>
                     <span>Select one correct answer for each question</span>
+                  </div>
+                </div>
+                <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded-md">
+                  <div className="flex items-center space-x-2 text-xs text-yellow-800">
+                    <Lock className="h-3 w-3" />
+                    <span className="font-medium">Navigation Locked:</span>
+                    <span>Browser navigation, refresh, and keyboard shortcuts are disabled during the exam.</span>
                   </div>
                 </div>
               </div>
@@ -358,7 +637,7 @@ const ExamPage: React.FC = () => {
                       </button>
                       <button
                         onClick={handleNext}
-                        disabled={currentQuestion === 20}
+                        disabled={currentQuestion === 20 || !currentQuestionData?.answered}
                         className="p-1 rounded hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -373,7 +652,7 @@ const ExamPage: React.FC = () => {
                     {questionStates.slice(0, 10).map((question) => (
                       <button
                         key={question.id}
-                        onClick={() => navigateToQuestion(question.id)}
+                        onClick={() => handleQuestionClick(question.id)}
                         className={`${getQuestionButtonClass(question, question.id === currentQuestion)} w-8 h-8 sm:w-10 sm:h-10 text-xs sm:text-sm`}
                       >
                         {question.id}
@@ -384,7 +663,7 @@ const ExamPage: React.FC = () => {
                     {questionStates.slice(10, 20).map((question) => (
                       <button
                         key={question.id}
-                        onClick={() => navigateToQuestion(question.id)}
+                        onClick={() => handleQuestionClick(question.id)}
                         className={`${getQuestionButtonClass(question, question.id === currentQuestion)} w-8 h-8 sm:w-10 sm:h-10 text-xs sm:text-sm`}
                       >
                         {question.id}
@@ -480,7 +759,12 @@ const ExamPage: React.FC = () => {
                     ) : (
                       <button
                         onClick={handleNext}
-                        className="px-3 sm:px-4 py-2 bg-gray-800 text-white rounded font-medium hover:bg-gray-900 text-sm sm:text-base"
+                        disabled={!currentQuestionData?.answered}
+                        className={`px-3 sm:px-4 py-2 rounded font-medium text-sm sm:text-base ${
+                          currentQuestionData?.answered
+                            ? 'bg-gray-800 text-white hover:bg-gray-900'
+                            : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                        }`}
                       >
                         Next
                       </button>
@@ -526,7 +810,7 @@ const ExamPage: React.FC = () => {
           <div className="bg-white rounded-lg shadow-sm p-3 sm:p-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs sm:text-sm space-y-1 sm:space-y-0">
               <span className="font-medium">Progress: {answeredCount}/20 answered</span>
-              <span className="text-blue-600">You can navigate between questions using the number buttons above</span>
+              <span className="text-blue-600">You can navigate to answered questions using the number buttons above</span>
             </div>
             <div className="mt-2 bg-gray-200 rounded-full h-2">
               <div 
@@ -657,10 +941,10 @@ const ExamPage: React.FC = () => {
                       className={`w-10 h-10 sm:w-12 sm:h-12 text-xs sm:text-sm font-medium rounded border-2 transition-all duration-200 hover:scale-110 hover:shadow-lg flex items-center justify-center ${
                         question.id === currentQuestion
                           ? 'bg-gray-800 text-white border-gray-800'
-                          : question.answered
-                          ? 'bg-green-600 text-white border-green-600'
                           : question.flagged
                           ? 'bg-orange-500 text-white border-orange-500'
+                          : question.answered
+                          ? 'bg-green-600 text-white border-green-600'
                           : 'bg-white text-gray-700 border-gray-300 hover:border-gray-400'
                       }`}
                     >
@@ -680,10 +964,10 @@ const ExamPage: React.FC = () => {
                       className={`p-3 sm:p-4 rounded-lg border-2 transition-all duration-200 hover:shadow-md cursor-pointer ${
                         question.id === currentQuestion
                           ? 'border-gray-800 bg-gray-50'
-                          : question.answered
-                          ? 'border-green-600 bg-green-50'
                           : question.flagged
                           ? 'border-orange-500 bg-orange-50'
+                          : question.answered
+                          ? 'border-green-600 bg-green-50'
                           : 'border-gray-300 bg-white'
                       }`}
                       onClick={() => {
@@ -696,26 +980,24 @@ const ExamPage: React.FC = () => {
                           <span className={`px-2 py-1 rounded text-xs font-medium ${
                             question.id === currentQuestion
                               ? 'bg-gray-800 text-white'
-                              : question.answered
-                              ? 'bg-green-600 text-white'
                               : question.flagged
                               ? 'bg-orange-500 text-white'
+                              : question.answered
+                              ? 'bg-green-600 text-white'
                               : 'bg-gray-300 text-gray-700'
                           }`}>
                             Q{question.id}
                           </span>
                           <span className="text-xs sm:text-sm text-gray-600">
-                            {question.answered ? 'Answered' : question.flagged ? 'Flagged' : 'Not answered'}
+                            {question.flagged ? 'Flagged' : question.answered ? 'Answered' : 'Not answered'}
                           </span>
                         </div>
                         <div className="flex items-center space-x-1 sm:space-x-2">
-                          {question.answered && (
-                            <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-600 rounded-full"></div>
-                          )}
-                          {question.flagged && (
+                          {question.flagged ? (
                             <div className="w-2 h-2 sm:w-3 sm:h-3 bg-orange-500 rounded-full"></div>
-                          )}
-                          {!question.answered && !question.flagged && (
+                          ) : question.answered ? (
+                            <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-600 rounded-full"></div>
+                          ) : (
                             <div className="w-2 h-2 sm:w-3 sm:h-3 bg-gray-300 rounded-full"></div>
                           )}
                         </div>
@@ -743,8 +1025,94 @@ const ExamPage: React.FC = () => {
           </div>
         </div>
       )}
-    </div>
-  );
-};
+
+      {/* Toast Notifications */}
+      {toasts.map(toast => (
+        <div
+          key={toast.id}
+          className={`fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm animate-in slide-in-from-right duration-300 ${
+            toast.type === 'warning' 
+              ? 'bg-yellow-500 text-white border-l-4 border-yellow-600' 
+              : toast.type === 'error' 
+              ? 'bg-red-500 text-white border-l-4 border-red-600' 
+              : 'bg-green-500 text-white border-l-4 border-green-600'
+          }`}
+        >
+          <div className="flex items-center space-x-3 mb-2">
+            <AlertTriangle className="h-5 w-5 flex-shrink-0" />
+            <span className="text-sm font-medium flex-1">{toast.message}</span>
+            <button
+              onClick={() => removeToast(toast.id)}
+              className="text-white hover:text-gray-200"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          
+          {/* Action Buttons */}
+          {toast.actions && (
+            <div className="flex space-x-2 mt-3">
+              {toast.actions.map((action, index) => (
+                <button
+                  key={index}
+                  onClick={action.onClick}
+                  className={`px-3 py-1.5 rounded text-xs font-medium transition-colors ${
+                    action.variant === 'danger'
+                      ? 'bg-red-600 hover:bg-red-700 text-white'
+                      : action.variant === 'primary'
+                      ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                      : 'bg-gray-200 hover:bg-gray-300 text-gray-800'
+                  }`}
+                >
+                  {action.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+              ))}
+
+        {/* Navigation Warning Modal */}
+        {isLeavingPage && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+              <div className="flex items-center space-x-3 mb-4">
+                <AlertTriangle className="h-6 w-6 text-yellow-600" />
+                <h3 className="text-lg font-semibold text-gray-900">Navigation Warning</h3>
+              </div>
+              <p className="text-gray-700 mb-6">
+                Navigating may lead to exam submission!! Are you sure you want to leave this page?
+              </p>
+              <div className="flex space-x-3">
+                <button
+                  onClick={() => {
+                    setIsLeavingPage(false);
+                    setIsShowingNavigationWarning(false);
+                    addToast('success', 'Navigation cancelled. Continue with your exam.', 3000);
+                  }}
+                  className="flex-1 px-4 py-2 bg-gray-200 text-gray-800 rounded font-medium hover:bg-gray-300 transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={() => {
+                    setIsLeavingPage(false);
+                    setIsShowingNavigationWarning(false);
+                    addToast('warning', 'Submitting exam due to navigation...', 2000);
+                    setTimeout(() => {
+                      handleSubmitExam();
+                    }, 2000);
+                  }}
+                  className="flex-1 px-4 py-2 bg-red-600 text-white rounded font-medium hover:bg-red-700 transition-colors"
+                >
+                  Submit Exam
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
 export default ExamPage;

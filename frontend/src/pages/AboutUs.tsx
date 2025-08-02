@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import Footer from '../components/Footer';
+import Footer from '../components/HomePage/HomeFooter';
 import HeroLine from '../components/HeroLine';
 
 

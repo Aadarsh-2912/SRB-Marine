@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import './App.css'
 import Header from './components/Header'
 import AboutUs from './pages/AboutUs'
@@ -12,6 +12,18 @@ import LoginPage from './pages/Login';
 import ExamInstructionsPage from './pages/ExamInst';
 import ExamPage from './pages/ExamPage';
 import Submitted from './pages/Submitted';
+
+// Protected Route Component
+const ProtectedRoute = ({ children, requiredSession, redirectTo = '/' }) => {
+  const hasSession = sessionStorage.getItem(requiredSession);
+  
+  if (!hasSession) {
+    // Redirect to home page if no valid session
+    return <Navigate to={redirectTo} replace />;
+  }
+  
+  return children;
+};
 
 function AppContent() {
   const location = useLocation();
@@ -28,9 +40,23 @@ function AppContent() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/exam-instructions" element={<ExamInstructionsPage />} />
-        <Route path="/exam" element={<ExamPage />} />
-        <Route path="/submitted" element={<Submitted />} />
+        <Route path="/exam-instructions" element={
+          <ProtectedRoute requiredSession="studentSession">
+            <ExamInstructionsPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/exam" element={
+          <ProtectedRoute requiredSession="studentSession">
+            <ExamPage />
+          </ProtectedRoute>
+        } />
+        <Route path="/submitted" element={
+          <ProtectedRoute requiredSession="examResults">
+            <Submitted />
+          </ProtectedRoute>
+        } />
+        {/* Catch all unknown routes and redirect to home */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   )

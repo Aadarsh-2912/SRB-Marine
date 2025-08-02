@@ -7,6 +7,17 @@ const ExamInstructionsPage: React.FC = () => {
   const [studentData, setStudentData] = useState({ studentId: '', name: '' });
   const navigate = useNavigate();
 
+  // Get present date
+  const getPresentDate = () => {
+    const today = new Date();
+    const options: Intl.DateTimeFormatOptions = { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    };
+    return today.toLocaleDateString('en-US', options);
+  };
+
   useEffect(() => {
     // Fetch student data from session storage
     const sessionData = sessionStorage.getItem('studentSession');
@@ -67,7 +78,7 @@ const ExamInstructionsPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-2 sm:space-y-0 sm:space-x-6 text-xs sm:text-sm text-gray-600">
             <div className="flex items-center space-x-1">
               <Calendar className="h-3 w-3 sm:h-4 sm:w-4" />
-              <span>July 26, 2025</span>
+              <span>{getPresentDate()}</span>
             </div>
             <div className="flex items-center space-x-1">
               <Clock className="h-3 w-3 sm:h-4 sm:w-4" />
