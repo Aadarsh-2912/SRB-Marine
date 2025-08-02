@@ -62,22 +62,6 @@ const Header: React.FC = () => {
             </li>
             <li>
               <Link 
-                to="/services" 
-                className={`hover:text-teal-400 transition-colors ${isActive('/services') ? 'text-teal-400' : ''}`}
-              >
-                Services
-              </Link>
-            </li>
-            <li>
-              <Link 
-                to="/blog" 
-                className={`hover:text-teal-400 transition-colors ${isActive('/blog') ? 'text-teal-400' : ''}`}
-              >
-                Blog
-              </Link>
-            </li>
-            <li>
-              <Link 
                 to="/contact" 
                 className={`hover:text-teal-400 transition-colors ${isActive('/contact') ? 'text-teal-400' : ''}`}
               >
