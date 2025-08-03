@@ -8,6 +8,7 @@ const { initializeDatabase, testConnection, seedQuestions } = require('./databas
 const studentsRoutes = require('./routes/students');
 const questionsRoutes = require('./routes/questions');
 const resultsRoutes = require('./routes/results');
+const contactsRoutes = require('./routes/contacts');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -50,6 +51,7 @@ app.get('/health', (req, res) => {
             app.use('/api/students', studentsRoutes);
             app.use('/api/questions', questionsRoutes);
             app.use('/api/results', resultsRoutes);
+            app.use('/api/contacts', contactsRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {
@@ -93,6 +95,7 @@ app.use((error, req, res, next) => {
                   console.log(`🔗 Health check: http://localhost:${PORT}/health`);
                   console.log(`📚 API docs: http://localhost:${PORT}/api/students`);
                   console.log(`❓ Questions API: http://localhost:${PORT}/api/questions`);
+                  console.log(`📧 Contacts API: http://localhost:${PORT}/api/contacts`);
                 });
 
               } catch (error) {

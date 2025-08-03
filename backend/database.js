@@ -57,6 +57,18 @@ const initializeDatabase = async () => {
       );
     `;
 
+    // Create contacts table
+    const createContactsTable = `
+      CREATE TABLE IF NOT EXISTS contacts (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        email VARCHAR(255) NOT NULL,
+        message TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `;
+
     // Create indexes for faster lookups
     const createIndexes = `
       CREATE INDEX IF NOT EXISTS idx_student_id ON students(student_id);
@@ -64,11 +76,14 @@ const initializeDatabase = async () => {
       CREATE INDEX IF NOT EXISTS idx_questions_answer ON questions(answer);
       CREATE INDEX IF NOT EXISTS idx_exam_results_student_id ON exam_results(student_id);
       CREATE INDEX IF NOT EXISTS idx_exam_results_exam_date ON exam_results(exam_date);
+      CREATE INDEX IF NOT EXISTS idx_contacts_email ON contacts(email);
+      CREATE INDEX IF NOT EXISTS idx_contacts_created_at ON contacts(created_at);
     `;
 
     await pool.query(createStudentsTable);
     await pool.query(createQuestionsTable);
     await pool.query(createExamResultsTable);
+    await pool.query(createContactsTable);
     await pool.query(createIndexes);
 
     console.log('Database tables initialized successfully');
@@ -187,6 +202,26 @@ const saveExamResults = async (studentId, studentName, phoneNumber, dateOfBirth,
   }
 };
 
+// Save contact form submission
+const saveContact = async (name, email, message) => {
+  try {
+    const result = await pool.query(
+      `INSERT INTO contacts (name, email, message)
+       VALUES ($1, $2, $3)
+       RETURNING *`,
+      [name, email, message]
+    );
+    
+    return {
+      success: true,
+      data: result.rows[0]
+    };
+  } catch (error) {
+    console.error('Error saving contact form:', error);
+    throw error;
+  }
+};
+
 // Test database connection
 const testConnection = async () => {
   try {
@@ -205,5 +240,6 @@ module.exports = {
   generateStudentId,
   seedQuestions,
   saveExamResults,
+  saveContact,
   testConnection
 }; 
