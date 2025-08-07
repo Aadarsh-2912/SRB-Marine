@@ -9,11 +9,12 @@ const Footer = () => {
           <div className="flex flex-col gap-6 w-full lg:w-[30%]">
             <div className="flex flex-col gap-4">
               <h2 className="text-2xl lg:text-3xl font-inter font-semibold leading-8 lg:leading-10 text-global-1">
-                Nexaroma
+                SRB Marine
               </h2>
               <div className="flex flex-col gap-4">
                 <p className="text-sm font-inter font-normal leading-6 text-global-3">
-                  Empowering students to excel through innovation and education. Join us and be part of a thriving community dedicated to shaping the future.
+                  Empowering maritime dreams with expert training, global placements, and ethical recruitment.
+Your trusted partner for Merchant Navy, Cruise Careers & Maritime Education.
                 </p>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-2">
@@ -38,7 +39,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-base font-inter font-normal leading-5 text-global-3">
-              Copyright © 2026 All rights reserved
+              Copyright © 2025 All rights reserved
             </p>
           </div>
 

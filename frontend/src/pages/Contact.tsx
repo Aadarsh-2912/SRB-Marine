@@ -88,30 +88,28 @@ const Contact: React.FC = () => {
             {/* Left Column - Contact Info */}
             <div className="animate-slideInLeft">
               <div className="mb-8">
-                <h6 className="text-red-500 text-xs font-bold tracking-wider mb-3 uppercase">CONTACT</h6>
-                <h2 className="text-5xl font-bold text-gray-800 mb-6 leading-tight">Get In Touch</h2>
+                <h6 className="text-red-500 text-xs font-bold tracking-wider mb-3 uppercase">CONTACT SRB MARINE</h6>
+                <h2 className="text-5xl font-bold text-gray-800 mb-6 leading-tight">Get In Touch With Our Experts</h2>
                 <p className="text-gray-600 text-base leading-relaxed mb-8">
-                  Sem facilisis purus mauris elit enim sagittis, eleifend. Vulputate hac ridiculus placerat 
-                  elementum arcu dui ut enim. Id ac eros libero suscipit nibh quam tortor. Vel orci, donec 
-                  feugiat nullam euismod sapien magna et vitae. Sem facilisis purus mauris elit enim sagittis
+                  Have questions about maritime careers, cruise opportunities, or our specialized training programs? Our dedicated team at SRB Marine & Overseas Education Services is ready to assist you. Reach out today to chart your course towards a successful global career in the maritime industry. Your journey begins with a conversation!
                 </p>
               </div>
 
               {/* Contact Details */}
               <div className="space-y-6 mb-8">
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
-                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">ADDRESS</h6>
-                  <p className="text-gray-800 font-semibold text-lg">50A - Wetland Avenue Coastline Boulevard, NY USA</p>
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">HEAD OFFICE</h6>
+                  <p className="text-gray-800 font-semibold text-lg">SRB Marine Headquarters, Marine Drive, Mumbai, India</p>
                 </div>
 
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
-                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">PHONE</h6>
-                  <p className="text-gray-800 font-semibold text-lg">021 3456 768</p>
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">PHONE SUPPORT</h6>
+                  <p className="text-gray-800 font-semibold text-lg">+91-98765 43210 (Mon-Sat, 9 AM - 6 PM IST)</p>
                 </div>
 
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
-                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">EMAIL</h6>
-                  <p className="text-gray-800 font-semibold text-lg">support@howard.com</p>
+                  <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">EMAIL ASSISTANCE</h6>
+                  <p className="text-gray-800 font-semibold text-lg">info@srbmarine.com</p>
                 </div>
               </div>
 
@@ -139,7 +137,8 @@ const Contact: React.FC = () => {
               <div className="bg-gray-50 p-8 rounded-lg shadow-lg">
                 <h3 className="text-3xl font-bold text-gray-800 mb-4">Send Us Message</h3>
                 <p className="text-gray-600 text-sm mb-6">
-                  Metus sed Duis aliquet amet ultrices faucibus mauris alito
+                Ready to embark on a new career? 
+                Fill out the form below, and our team will get back to you promptly to discuss your aspirations and how SRB Marine can help you achieve them.
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-6">

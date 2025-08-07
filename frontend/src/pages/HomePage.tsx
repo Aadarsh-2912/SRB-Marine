@@ -31,96 +31,96 @@ const HomePage = () => {
   const programs = [
     {
       id: 1,
-      title: 'Computer Engineering',
-      description: 'Dive into the world of technology and innovation. Learn to design, develop, and implement cutting-edge systems and solutions.',
+      title: 'Career at Sea',
+      description: 'Main Fleet, Offshore & Platform-rig placement with comprehensive seafarer documentation services for merchant navy careers.',
       image: '/images/img_mask_group.svg'
     },
     {
       id: 2,
-      title: 'Civil Engineering',
-      description: 'Build the future with a strong foundation. Gain the knowledge and skills to design sustainable infrastructure for tomorrow\'s world.',
+      title: 'Maritime Courses',
+      description: 'Professional maritime training including CDC, GP Rating, CCMC, B.Sc. Nautical Science, and Graduate Marine Engineer programs.',
       image: '/images/img_mask_group.svg'
     },
     {
       id: 3,
-      title: 'Artificial Intelligence',
-      description: 'Lead with confidence. Develop strategic and leadership skills to thrive in today\'s dynamic business environment.',
+      title: 'Cruise Career',
+      description: 'Comprehensive cruise job placement with interview preparation, documentation assistance, and additional course support.',
       image: '/images/img_mask_group.svg'
     }
   ];
 
   const facilities = [
-    { id: '01', title: 'Advanced Laboratories', description: 'Innovative spaces for hands-on learning and cutting-edge research.' },
-    { id: '02', title: 'Digital Learning Hubs', description: 'Access an extensive range of resources and quiet study spaces.' },
-    { id: '03', title: 'Research Centers', description: 'Collaborate on groundbreaking research with experts in the field.' },
-    { id: '04', title: 'Library', description: 'Access a wealth of knowledge with our comprehensive library resources.' },
-    { id: '05', title: 'Athletic and Recreation', description: 'Stay active with world-class sports complexes and fitness centers.' },
-    { id: '06', title: 'Cafeteria & Dining Areas', description: 'Enjoy healthy, delicious, and diverse meal options across campus.' }
+    { id: '01', title: 'Open CDC', description: 'Duration: 21 days - Essential certification for maritime professionals.' },
+{ id: '02', title: 'General Purpose Rating', description: 'Duration: 6 months - Comprehensive deck and engine room training.' },
+{ id: '03', title: 'Maritime Catering (CCMC)', description: 'Duration: 6 months - Professional culinary training for cruise ships.' },
+{ id: '04', title: 'B.Sc. (Nautical Science)', description: 'Duration: 3 Years - Complete degree program for deck officers.' },
+{ id: '05', title: 'Graduate Marine Engineer', description: 'Duration: 4 years - Advanced engineering program for maritime professionals.' },
+{ id: '06', title: 'Diploma in Nautical Science', description: 'Duration: 1 Year - Specialized diploma for maritime careers.' }
   ];
 
   const whyChooseUs = [
     {
       icon: '/images/img_group_1281.svg',
       title: 'World-Class Education',
-      description: 'Learn from industry leaders and experienced educators who are passionate about your success.'
+description: 'Hundreds of successful placements worldwide with top maritime companies across the globe.'
     },
     {
       icon: '/images/img_vector_white_a700.svg',
       title: 'Innovative Learning Environment',
-      description: 'Gain hands-on experience with the latest technology and research opportunities.'
+description: 'From resume building to interview preparation, we provide comprehensive support at every step.'
     },
     {
       icon: '/images/img_vector_white_a700_20x20.svg',
       title: 'Global Network',
-      description: 'Connect with peers and professionals from around the world, expanding your horizons and opportunities.'
+description: 'Tied up with leading maritime companies worldwide, offering international career opportunities.'
     }
   ];
 
-  const features = [
-    {
-      icon: '/images/img_mask_group.svg',
-      title: 'Flexible Schedule',
-      description: 'Study at your convenience with flexible options.'
-    },
-    {
-      icon: '/images/img_mask_group.svg',
-      title: 'Accreditation',
-      description: 'Globally recognized, accredited programs.'
-    },
-    {
-      icon: '/images/img_mask_group.svg',
-      title: 'Graduation',
-      description: 'Graduate with a degree that opens doors.'
-    },
-    {
-      icon: '/images/img_mask_group.svg',
-      title: 'Career Support',
-      description: 'Get guidance for your career success.'
-    }
-  ];
+ const features = [
+{
+icon: '/images/img_mask_group.svg',
+title: 'Expert Training',
+description: 'Industry-aligned programs meeting international maritime standards.'
+},
+{
+icon: '/images/img_mask_group.svg',
+title: 'Global Placement',
+description: 'Worldwide job placement in merchant navy and cruise lines.'
+},
+{
+icon: '/images/img_mask_group.svg',
+title: 'Documentation',
+description: 'Complete assistance with seafarer documentation and certifications.'
+},
+{
+icon: '/images/img_mask_group.svg',
+title: 'Career Support',
+description: 'Lifelong guidance and support for your maritime career growth.'
+}
+];
 
   const faqs = [
-    {
-      question: 'How do I apply to Brighton Institute of Science?',
-      answer: 'The application process is simple. Visit our admissions page for all the details and required documents.',
-      isExpanded: true
-    },
-    {
-      question: 'What are the admission requirements?',
-      answer: 'Admission requirements vary by program. Please check our admissions page for specific requirements.',
-      isExpanded: false
-    },
-    {
-      question: 'What financial aid options are available?',
-      answer: 'We offer various financial aid options including scholarships, grants, and student loans.',
-      isExpanded: false
-    },
-    {
-      question: 'How can I schedule a campus tour?',
-      answer: 'You can schedule a campus tour by contacting our admissions office or using our online booking system.',
-      isExpanded: false
-    }
-  ];
+{
+question: 'What maritime courses do you offer?',
+answer: 'We offer comprehensive maritime training including Open CDC, GP Rating, CCMC, B.Sc. Nautical Science, GME, and Diploma in Nautical Science programs.',
+isExpanded: true
+},
+{
+question: 'Do you provide job placement assistance?',
+answer: 'Yes, we provide complete job placement assistance for merchant navy, cruise lines, and offshore positions worldwide.',
+isExpanded: false
+},
+{
+question: 'What documents are required for seafarer certification?',
+answer: 'We assist with all seafarer documentation including RPSL, Watch keeping, COP, and COC documentation and exam preparation.',
+isExpanded: false
+},
+{
+question: 'Do you offer cruise job training?',
+answer: 'Yes, we provide comprehensive cruise career training including interview preparation, visa assistance, and marine English preparation.',
+isExpanded: false
+}
+];
 
   return (
     <div className="w-full flex flex-col">
@@ -133,14 +133,14 @@ const HomePage = () => {
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-3">
                   <p className="text-base font-inter font-medium leading-5 text-global-3">
-                    Play, learn and grow
+Expert Training • Global Cruise Placement • Marine Placement
                   </p>
                   <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-inter font-bold leading-tight lg:leading-[75px] text-global-3">
-                    Discover Your Future at Nexaroma Institute of Science
+Chart Your Course to a Global Maritime Career with SRB Marine
                   </h2>
                 </div>
                 <p className="text-base lg:text-lg font-inter font-normal leading-6 lg:leading-7 text-global-3">
-                  At Brighton Institute of Science, we help students unlock their potential. With diverse programs, expert faculty, and a dynamic campus, we foster creativity and innovation. Explore, grow, and shape the future with us.
+We're not just a recruitment agency – we're a gateway to the world. SRB Marine & Overseas Education Services empowers aspiring seafarers and job seekers to unlock international careers across merchant navy, luxury cruise liners and land-based opportunities. From training to onboarding, we stand by you at every tide.
                 </p>
               </div>
               <Button
@@ -174,10 +174,10 @@ const HomePage = () => {
                   <div className="text-center">
                     <img src="/images/img_vector.svg" className="w-[40px] h-[40px] mx-auto mb-2" alt="icon" />
                     <div className="text-lg lg:text-2xl font-inter font-normal text-global-5 leading-tight">
-                      <span>Our</span><br />
-                      <span>Future</span><br />
-                      <span>Mission</span><br />
-                      <span>Your</span>
+                      <span>Shaping</span><br />
+<span>Maritime</span><br />
+<span>Future</span><br />
+<span>Together</span>
                     </div>
                   </div>
                 </div>
@@ -216,14 +216,14 @@ const HomePage = () => {
                 <div className="flex flex-col gap-6">
                   <div className="flex flex-col gap-4">
                     <p className="text-base font-inter font-medium leading-5 text-global-1">
-                      Learn More About Brighton Institute of Science
+Learn More About SRB Marine & Overseas Education Services
                     </p>
                     <h3 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-semibold leading-tight lg:leading-[66px] text-global-3">
-                      Inspiring Innovation, Empowering Success
+Shaping Maritime Future with Purpose and Integrity
                     </h3>
                   </div>
                   <p className="text-base lg:text-lg font-inter font-normal leading-6 lg:leading-7 text-global-3">
-                    At Brighton Institute of Science, we are committed to shaping the leaders of tomorrow. Through cutting-edge research, a diverse academic environment, and a focus on hands-on learning, we strive to empower our students to thrive in a dynamic world. With expert faculty and a vibrant community, we are here to help you achieve your dreams.
+Founded with the belief that the sea belongs to dreamers and doers alike, SRB Marine has become a guiding light for aspiring seafarers across the globe. Whether it's setting sail on cruise ships, joining the merchant navy, or securing skilled land-based jobs abroad, we prepare our candidates not just for work – but for transformation.
                   </p>
                 </div>
                 <Button
@@ -239,26 +239,28 @@ const HomePage = () => {
               <div className="flex flex-col sm:flex-row lg:flex-row gap-6 lg:gap-8">
                 <div className="flex flex-col gap-1">
                   <span className="text-2xl lg:text-4xl font-inter font-bold leading-tight text-global-6">
-                    480k
+                    500+
+
                   </span>
                   <span className="text-base font-inter font-normal leading-5 text-global-2">
-                    Students
+Successful Placements
                   </span>
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-2xl lg:text-4xl font-inter font-bold leading-tight text-global-6">
-                    250+
+15+
                   </span>
                   <span className="text-base font-inter font-normal leading-5 text-global-2">
-                    Expert Educators
+Years Experience
                   </span>
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="text-2xl lg:text-4xl font-inter font-bold leading-tight text-global-6">
-                    380k
+                    50+
+
                   </span>
                   <span className="text-base font-inter font-normal leading-5 text-global-2">
-                    Research Projects
+Partner Companies
                   </span>
                 </div>
               </div>
@@ -273,11 +275,11 @@ const HomePage = () => {
           <div className="flex flex-col gap-12 lg:gap-16">
             <div className="flex flex-col gap-4 text-center">
               <h3 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-semibold leading-tight text-global-2">
-                Explore Our Programs
+Our Maritime Services
               </h3>
               <p className="text-base font-inter font-normal leading-6 text-global-2 max-w-4xl mx-auto">
-                <span>At </span>
-                <span>Brighton Institute of Science, we offer a wide range of programs designed to equip you with the skills needed to excel in your chosen field.</span>
+                Comprehensive maritime education and career services designed to launch your international maritime career with confidence and expertise.
+
               </p>
             </div>
             
@@ -338,10 +340,10 @@ const HomePage = () => {
           <div className="flex flex-col gap-12 lg:gap-16">
             <div className="flex flex-col gap-4 lg:gap-5 text-center">
               <p className="text-base font-inter font-medium leading-5 text-global-1">
-                Facilities
+Maritime Education
               </p>
               <h3 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-semibold leading-tight text-global-3">
-                State of the Art Facilities
+Professional Maritime Courses
               </h3>
             </div>
             
@@ -376,10 +378,10 @@ const HomePage = () => {
             <div className="w-full lg:w-[56%] flex flex-col gap-8 lg:gap-10">
               <div className="flex flex-col gap-6">
                 <h3 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-semibold leading-tight text-global-1">
-                  Why Choose Us?
+Why Choose SRB Marine?
                 </h3>
                 <p className="text-base lg:text-lg font-inter font-normal leading-6 lg:leading-7 text-global-3">
-                  At Brighton Institute of Science, we believe in providing an exceptional learning experience. With our expert faculty, innovative programs, and vibrant campus life, we are dedicated to helping you achieve your academic and career goals. Whether you are looking to advance in your field or explore new opportunities, we are here to support your journey every step of the way.
+At SRB Marine & Overseas Education Services, we believe in providing exceptional maritime education and career opportunities. With our expert training, proven placement record, and transparent processes, we are dedicated to helping you achieve your maritime career goals and unlock global opportunities.
                 </p>
               </div>
               <div className="flex justify-center lg:justify-start">
@@ -389,7 +391,7 @@ const HomePage = () => {
                   className="w-auto"
                   onClick={() => { /* TODO: Add explore more action */ }}
                 >
-                  Explore More
+Start Your Journey
                 </Button>
               </div>
             </div>
@@ -423,12 +425,17 @@ const HomePage = () => {
         <div className="w-full max-w-7xl mx-auto">
           <div className="flex flex-col gap-12 lg:gap-16 items-center text-center">
             <div className="flex flex-col gap-6">
-              <h3 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-bold leading-tight capitalize text-global-5">
-                Video Tour in campus
-              </h3>
-              <p className="text-lg lg:text-xl font-inter font-semibold leading-6 lg:leading-7 text-global-5 max-w-4xl">
-                Experience life at Brighton Institute of Science from wherever you are. Explore our state-of-the-art facilities, vibrant campus culture, and stunning landscapes through this virtual tour. Get a glimpse of the opportunities that await you!
-              </p>
+              <h2 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-bold leading-tight capitalize text-global-5">
+Message from Our Founder
+              </h2>
+             <div className="max-w-4xl">
+<blockquote className="text-lg lg:text-xl font-inter font-medium leading-6 lg:leading-7 text-blue-100 italic">
+"From humble beginnings to international horizons, SRB Marine was born from a personal calling: to open doors that I once struggled to find myself."
+</blockquote>
+<p className="text-lg lg:text-xl font-inter font-semibold leading-6 lg:leading-7 text-white mt-6">
+We don't just train people - we ignite aspirations. At SRB Marine, maritime excellence is not a goal, it's a mindset.
+</p>
+</div>
             </div>
             <button className="w-[94px] h-[94px] flex items-center justify-center hover:opacity-80 transition-opacity">
               <img src="/images/img_vector_white_a700_94x94.svg" className="w-full h-full" alt="play button" />
@@ -490,10 +497,10 @@ const HomePage = () => {
               <div className="w-full lg:w-[42%] flex flex-col gap-8">
                 <div className="flex flex-col gap-4">
                   <h3 className="text-2xl lg:text-3xl xl:text-4xl font-inter font-semibold leading-tight lg:leading-[66px] capitalize text-global-4">
-                    Get Started on Your Journey with Nexaroma
+Step Into Your Future with SRB Marine
                   </h3>
                   <p className="text-base font-inter font-normal leading-6 lg:leading-7 text-global-3">
-                    Ready to take the next step? Join a program, attend an event, or learn more about us. Fill out the form, and we will get in touch.
+Ready to chart your course to a global maritime career? Fill out the form below and we'll connect you with the right opportunities and training programs to launch your seafaring journey.
                   </p>
                 </div>
                 
@@ -529,7 +536,7 @@ const HomePage = () => {
                       </button>
                       {isDropdownOpen && (
                         <div className="absolute top-full left-0 right-0 bg-global-9 border border-solid border-global-1 rounded mt-1 z-20">
-                          {['Computer Science', 'Civil Engineering', 'Artificial Intelligence', 'Business Administration'].map((subject) => (
+                          {['Merchant Navy Jobs', 'Cruise Jobs ', 'Seafarer Documentation ', 'Maritime Courses','Cruise Career'].map((subject) => (
                             <button
                               key={subject}
                               onClick={() => handleSubjectSelect(subject)}

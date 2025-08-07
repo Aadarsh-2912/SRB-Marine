@@ -115,20 +115,10 @@ const AboutUs: React.FC = () => {
                   About<br />SRB Marine
                 </h2>
                 <p className="text-gray-600 text-base leading-relaxed mb-5 text-left">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate 
-                  hac efficitur pharetra elementum orci dui at orci. Id ut orci, 
-                  molestie lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                  In cursus sapien magna ut urna. Sem facilisis purus mauris sit 
-                  amet sagittis, vehicula. Vulputate hac efficitur pharetra 
-                  elementum orci dui at orci. Id ut orci.
+                  At SRB Marine & Overseas Education Services, we're more than just a recruitment agency – we're a dedicated partner in shaping your future. We empower aspiring seafarers and job seekers to unlock rewarding international careers across the dynamic sectors of merchant navy, luxury cruise liners, and various land-based opportunities worldwide. Our comprehensive approach ensures you're supported at every step, from initial training to seamless onboarding.
                 </p>
                 <p className="text-gray-600 text-base leading-relaxed mb-20 text-left">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate 
-                  hac efficitur pharetra elementum orci dui at orci. Id ut orci, 
-                  molestie lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                  In cursus sapien magna ut urna. Sem facilisis purus mauris sit 
-                  amet sagittis, vehicula. Vulputate hac efficitur pharetra 
-                  elementum orci dui at orci. Id ut orci.
+                  Founded on a deep understanding of the maritime industry, our mission is to bridge ambition with opportunity. We provide expert training, personalized guidance, and unparalleled global placement assistance, ensuring our candidates are not just prepared for work, but for a transformative career journey. We stand by you at every tide, navigating complexities so you can chart a clear course to success.
                 </p>
               </div>
               <div ref={flagRef} className="flex gap-4">
@@ -167,10 +157,9 @@ const AboutUs: React.FC = () => {
           <div className="max-w-6xl mx-auto px-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="bg-white p-10 rounded-lg shadow-lg border-t-4 border-red-500 hover:-translate-y-3 hover:shadow-2xl transition-transform transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">Why at howard</h3>
+                <h3 className="text-2xl font-bold mb-4 text-gray-800">Proven Track Record</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur pharetra elementum orci dui at orci.
-                </p>
+With hundreds of successful placements worldwide, our history speaks for itself. We've helped countless individuals achieve their maritime career goals.                </p>
                 <div className="flex justify-end">
                   <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
                     →
@@ -179,10 +168,9 @@ const AboutUs: React.FC = () => {
               </div>
               
               <div className="bg-white p-10 rounded-lg shadow-lg border-t-4 border-blue-500 hover:-translate-y-3 hover:shadow-2xl transition-transform transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">Campus Life</h3>
+                <h3 className="text-2xl font-bold mb-4 text-gray-800">Personalized Guidance</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur pharetra elementum orci dui at orci.
-                </p>
+From expertly crafting your resume to comprehensive interview preparation, we provide tailored support for your unique career path.                </p>
                 <div className="flex justify-end">
                   <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
                     →
@@ -191,10 +179,9 @@ const AboutUs: React.FC = () => {
               </div>
               
               <div className="bg-white p-10 rounded-lg shadow-lg border-t-4 border-teal-600 hover:-translate-y-3 hover:shadow-2xl transition-transform transition-shadow duration-300">
-                <h3 className="text-2xl font-bold mb-4 text-gray-800">News & Events</h3>
+                <h3 className="text-2xl font-bold mb-4 text-gray-800">Global Exposure & Trust</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur pharetra elementum orci dui at orci.
-                </p>
+Our extensive network includes top maritime companies across the globe. We prioritize transparency, ensuring your safety and career come first.                </p>
                 <div className="flex justify-end">
                   <div className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold">
                     →
@@ -213,33 +200,27 @@ const AboutUs: React.FC = () => {
                 <div className="bg-gray-300 rounded-lg h-96 w-full"></div>
               </div>
               <div>
-                <h6 className="text-red-600 text-xs font-bold tracking-wider mb-3">VALUE</h6>
-                <h2 className="text-5xl font-bold text-teal-800 mb-8 leading-tight">Value & Outcomes</h2>
+                <h6 className="text-red-600 text-xs font-bold tracking-wider mb-3">OUR COMMITMENT</h6>
+                <h2 className="text-5xl font-bold text-teal-800 mb-8 leading-tight">Our Mission & Distinct Advantage</h2>
                 <p className="text-gray-600 text-base leading-relaxed mb-5">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur 
-                  elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilisis purus mauris sit amet 
-                  sagittis, vehicula. Vulputate hac efficitur pharetra elementum orci dui at orci.
+                To empower every candidate with the knowledge, confidence, and support needed to build successful international careers. We meticulously bridge opportunity and ambition through our expert training programs, trusted recruitment processes, and unwavering lifelong guidance. Your success is the compass that guides our every endeavor.
                 </p>
                 <div ref={cardsRef} className="grid grid-cols-3 gap-5 mb-6 ml-[-10vw]">
                   <div className="bg-teal-600 text-white p-5 text-center rounded-lg">
                     <div className="text-3xl font-bold mb-1">TOP {topPercent}%</div>
-                    <div className="text-xs font-bold tracking-wide">BEST PROGRAM</div>
+                    <div className="text-xs font-bold tracking-wide">GLOBAL PLACEMENTS</div>
                   </div>
                   <div className="bg-teal-600 text-white p-5 text-center rounded-lg">
                     <div className="text-3xl font-bold mb-1">{graduation}%</div>
-                    <div className="text-xs font-bold tracking-wide">GRADUATION</div>
+                    <div className="text-xs font-bold tracking-wide">PLACEMENT SUCCESS</div>
                   </div>
                   <div className="bg-teal-600 text-white p-5 text-center rounded-lg">
                     <div className="text-3xl font-bold mb-1">{degree}+</div>
-                    <div className="text-xs font-bold tracking-wide">DEGREE PROGRAM</div>
+                    <div className="text-xs font-bold tracking-wide">CERTIFIED PROGRAMS</div>
                   </div>
                 </div>
                 <p className="text-gray-600 text-base leading-relaxed mb-10">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur pharetra 
-                  elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilisis purus mauris sit amet 
-                  sagittis, vehicula. Vulputate hac efficitur pharetra elementum orci dui at orci.
+                  We offer industry-aligned programs that not only meet but exceed international standards, preparing you for the demands of a global career. Our personalized mentoring and career planning ensure your path is clear and optimized. We uphold transparent processes and ethical recruitment, because your safety and career integrity are paramount. This proved track record of successful placements speaks volumes about our dedication and expertise.
                 </p>
               </div>
             </div>
@@ -251,11 +232,9 @@ const AboutUs: React.FC = () => {
           <div className="max-w-6xl mx-auto px-5">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
-                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Leadership</h2>
+                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">A Message From Our Founder</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur 
-                  pharetra elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilibus purus mauris sit amet sagittis, vehicula.
+                  "From humble beginnings to international horizons, SRB Marine was born from a personal calling: to open doors that I once struggled to find myself. We don’t just train people—we ignite aspirations. At SRB Marine, maritime excellence is not just a goal; it's a mindset ingrained in every program and placement we facilitate. We are committed to fostering a new generation of skilled, confident, and globally-ready seafarers."
                 </p>
               </div>
               <div className="grid grid-cols-3 gap-5">
@@ -275,11 +254,9 @@ const AboutUs: React.FC = () => {
                 <div className="bg-gray-300 rounded-lg h-64 w-full"></div>
               </div>
               <div>
-                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Mission & Values</h2>
+                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Career at Sea: Merchant Navy & Offshore</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur 
-                  pharetra elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilibus purus mauris sit amet sagittis, vehicula.
+                  We specialize in placing skilled professionals across diverse maritime sectors. Our opportunities include roles on the main fleet (Tankers, Bulk Carriers, Containers, Cargo Vessels), offshore vessels (OSV, PSV, DP-I & II, Dredgers, etc.), and platform/rig positions. We handle all positions, ensuring seamless integration with Indian documents. Explore the vast horizons of a global seafaring career with SRB Marine.
                 </p>
               </div>
             </div>
@@ -290,11 +267,9 @@ const AboutUs: React.FC = () => {
                 <div className="bg-gray-300 rounded-lg h-32 w-full"></div>
               </div>
               <div className="lg:order-1">
-                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Leadership</h2>
+                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Thriving Careers in Cruise & Hospitality</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur 
-                  pharetra elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilibus purus mauris sit amet sagittis, vehicula.
+                  Dreaming of a career on luxury cruise liners? We recruit for a wide range of positions, welcoming candidates with backgrounds in hotel management, hospitality, airline cabin crew, front desk operations, and spa & wellness services. We assist with both Indian and Nepalese documents, providing end-to-end support from interview preparation to visa assistance and additional course guidance.
                 </p>
               </div>
             </div>
@@ -305,11 +280,9 @@ const AboutUs: React.FC = () => {
                 <div className="bg-gray-300 rounded-lg h-64 w-full"></div>
               </div>
               <div>
-                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Mission & Values</h2>
+                <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Maritime Courses & Documentation Support</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
-                  Sem facilisis purus mauris sit amet sagittis, vehicula. Vulputate hac efficitur 
-                  pharetra elementum orci dui at orci. Id ut orci, molestie lorem ipsum dolor sit amet, consectetur 
-                  adipiscing elit. In cursus sapien magna ut urna. Sem facilibus purus mauris sit amet sagittis, vehicula.
+                  Navigating maritime certifications can be complex. We offer comprehensive assistance for seafarer documentation, including RPSL documentation, Watchkeeping, COP, and COC. Our expert team also provides guidance for COC exam preparation. Furthermore, we offer a range of accredited maritime courses tailored for 10th Pass, 12th Pass, and graduates, including Open CDC, G.P. Rating, Maritime Catering (CCMC), B.Sc. (Nautical Science), Diploma in Nautical Science, and Graduate Marine Engineer programs.
                 </p>
               </div>
             </div>

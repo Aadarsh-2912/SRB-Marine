@@ -7,9 +7,8 @@ const Footer: React.FC = () => (
         <div className="md:col-span-2">
           <h3 className="text-xl font-bold mb-5">Nexaroma</h3>
           <p className="text-gray-300 text-sm leading-relaxed mb-4">
-            Empowering students to excel through innovation, 
-            and education. Join us and be part of a thriving 
-            community dedicated to shaping the future.
+            Empowering maritime dreams with expert training, global placements, and ethical recruitment.
+Your trusted partner for Merchant Navy, Cruise Careers & Maritime Education.
           </p>
           <div className="space-y-2 text-sm text-gray-300">
             <p>📧 inquiry@nexaroma.com</p>
