@@ -39,3 +39,194 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Video Background Styles */
+.video-background {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-background video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-background .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10;
+}
+
+.video-background .content {
+  position: relative;
+  z-index: 20;
+}
+
+/* Ensure text is readable over video */
+.video-background h1,
+.video-background h2,
+.video-background h3,
+.video-background p {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Animated Card Styles */
+.animated-card {
+  transform: translateY(0);
+  opacity: 1;
+  transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animated-card.hidden {
+  transform: translateY(32px);
+  opacity: 0;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* FAQ Fade In Left Animation */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fadeInLeft {
+  animation: fadeInLeft 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Why Choose Us Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes connectingLine {
+  0% {
+    opacity: 0;
+    height: 0;
+  }
+  50% {
+    opacity: 1;
+    height: 100%;
+  }
+  100% {
+    opacity: 1;
+    height: 100%;
+  }
+}
+
+@keyframes iconPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(20, 104, 90, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(20, 104, 90, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(20, 104, 90, 0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-connectingLine {
+  animation: connectingLine 1.5s ease-out forwards;
+  animation-delay: 0.5s;
+}
+
+.animate-iconPulse {
+  animation: iconPulse 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Show More Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* Circular Badge Styles */
+.circular-badge {
+  background: linear-gradient(135deg, #14685a 0%, #0f5a4d 100%);
+  box-shadow: 0 10px 30px rgba(20, 104, 90, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.circular-badge::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #14685a 0%, #0f5a4d 100%);
+  z-index: -1;
+  opacity: 0.8;
+}
+
+/* Circular text canvas styling */
+.circular-text-canvas {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  transition: transform 0.1s ease-out;
+}
+
+/* Circular badge rotation animation */
+.circular-badge {
+  transition: transform 0.1s ease-out;
+}
+
+.circular-badge:hover {
+  transform: scale(1.05);
+}

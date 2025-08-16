@@ -9,6 +9,7 @@ const AboutUs: React.FC = () => {
   const [degree, setDegree] = useState(0);
   const [hasAnimated, setHasAnimated] = useState(false);
   const [flagAnim, setFlagAnim] = useState(false);
+  const [showMore, setShowMore] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
   const flagRef = useRef<HTMLDivElement>(null);
 
@@ -114,12 +115,48 @@ const AboutUs: React.FC = () => {
                 <h2 className="text-5xl font-bold text-teal-800 mb-8 leading-tight text-left">
                   About<br />SRB Marine
                 </h2>
-                <p className="text-gray-600 text-base leading-relaxed mb-5 text-left">
+                <p className="text-gray-600 text-base leading-relaxed mb-5 text-justify">
                   At SRB Marine & Overseas Education Services, we're more than just a recruitment agency – we're a dedicated partner in shaping your future. We empower aspiring seafarers and job seekers to unlock rewarding international careers across the dynamic sectors of merchant navy, luxury cruise liners, and various land-based opportunities worldwide. Our comprehensive approach ensures you're supported at every step, from initial training to seamless onboarding.
                 </p>
-                <p className="text-gray-600 text-base leading-relaxed mb-20 text-left">
-                  Founded on a deep understanding of the maritime industry, our mission is to bridge ambition with opportunity. We provide expert training, personalized guidance, and unparalleled global placement assistance, ensuring our candidates are not just prepared for work, but for a transformative career journey. We stand by you at every tide, navigating complexities so you can chart a clear course to success.
-                </p>
+                
+                {!showMore && (
+                  <button
+                    onClick={() => setShowMore(true)}
+                    className="text-global-1 font-semibold text-sm mb-5 hover:text-teal-700 transition-colors duration-300 flex items-center gap-2"
+                  >
+                    Show More
+                    <svg 
+                      className="w-4 h-4 transition-transform duration-300"
+                      fill="none" 
+                      stroke="currentColor" 
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                )}
+                
+                {showMore && (
+                  <>
+                    <p className="text-gray-600 text-base leading-relaxed mb-5 text-justify animate-fadeIn">
+                      Founded on a deep understanding of the maritime industry, our mission is to bridge ambition with opportunity. We provide expert training, personalized guidance, and unparalleled global placement assistance, ensuring our candidates are not just prepared for work, but for a transformative career journey. We stand by you at every tide, navigating complexities so you can chart a clear course to success.
+                    </p>
+                    <button
+                      onClick={() => setShowMore(false)}
+                      className="text-global-1 font-semibold text-sm mb-20 hover:text-teal-700 transition-colors duration-300 flex items-center gap-2"
+                    >
+                      Show Less
+                      <svg 
+                        className="w-4 h-4 transition-transform duration-300 rotate-180"
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </>
+                )}
               </div>
               <div ref={flagRef} className="flex gap-4">
                 <style>{`
@@ -160,33 +197,21 @@ const AboutUs: React.FC = () => {
                 <h3 className="text-2xl font-bold mb-4 text-gray-800">Proven Track Record</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
 With hundreds of successful placements worldwide, our history speaks for itself. We've helped countless individuals achieve their maritime career goals.                </p>
-                <div className="flex justify-end">
-                  <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center text-white font-bold">
-                    →
-                  </div>
-                </div>
+                
               </div>
               
               <div className="bg-white p-10 rounded-lg shadow-lg border-t-4 border-blue-500 hover:-translate-y-3 hover:shadow-2xl transition-transform transition-shadow duration-300">
                 <h3 className="text-2xl font-bold mb-4 text-gray-800">Personalized Guidance</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
 From expertly crafting your resume to comprehensive interview preparation, we provide tailored support for your unique career path.                </p>
-                <div className="flex justify-end">
-                  <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold">
-                    →
-                  </div>
-                </div>
+                
               </div>
               
               <div className="bg-white p-10 rounded-lg shadow-lg border-t-4 border-teal-600 hover:-translate-y-3 hover:shadow-2xl transition-transform transition-shadow duration-300">
                 <h3 className="text-2xl font-bold mb-4 text-gray-800">Global Exposure & Trust</h3>
                 <p className="text-gray-600 text-sm leading-relaxed mb-5">
 Our extensive network includes top maritime companies across the globe. We prioritize transparency, ensuring your safety and career come first.                </p>
-                <div className="flex justify-end">
-                  <div className="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center text-white font-bold">
-                    →
-                  </div>
-                </div>
+                
               </div>
             </div>
           </div>
@@ -202,7 +227,7 @@ Our extensive network includes top maritime companies across the globe. We prior
               <div>
                 <h6 className="text-red-600 text-xs font-bold tracking-wider mb-3">OUR COMMITMENT</h6>
                 <h2 className="text-5xl font-bold text-teal-800 mb-8 leading-tight">Our Mission & Distinct Advantage</h2>
-                <p className="text-gray-600 text-base leading-relaxed mb-5">
+                <p className="text-gray-600 text-base leading-relaxed mb-5 text-justify">
                 To empower every candidate with the knowledge, confidence, and support needed to build successful international careers. We meticulously bridge opportunity and ambition through our expert training programs, trusted recruitment processes, and unwavering lifelong guidance. Your success is the compass that guides our every endeavor.
                 </p>
                 <div ref={cardsRef} className="grid grid-cols-3 gap-5 mb-6 ml-[-10vw]">
@@ -219,7 +244,7 @@ Our extensive network includes top maritime companies across the globe. We prior
                     <div className="text-xs font-bold tracking-wide">CERTIFIED PROGRAMS</div>
                   </div>
                 </div>
-                <p className="text-gray-600 text-base leading-relaxed mb-10">
+                <p className="text-gray-600 text-base leading-relaxed mb-10 text-justify">
                   We offer industry-aligned programs that not only meet but exceed international standards, preparing you for the demands of a global career. Our personalized mentoring and career planning ensure your path is clear and optimized. We uphold transparent processes and ethical recruitment, because your safety and career integrity are paramount. This proved track record of successful placements speaks volumes about our dedication and expertise.
                 </p>
               </div>
