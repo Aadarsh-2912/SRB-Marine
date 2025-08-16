@@ -19,7 +19,7 @@ const ProtectedRoute = ({ children, requiredSession, redirectTo = '/' }) => {
   
   if (!hasSession) {
     // Redirect to home page if no valid session
-    return <Navigate to={redirectTo} replace />;
+    return <Navigate to={redirectTo} replace />; 
   }
   
   return children;
