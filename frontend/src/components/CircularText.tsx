@@ -133,7 +133,7 @@ const CircularText: React.FC<CircularTextProps> = ({
           <img 
             src={icon} 
             alt="icon" 
-            className="w-8 h-8 lg:w-10 lg:h-10"
+            className="w-12 h-12 lg:w-16 lg:h-16"
           />
         </div>
       )}

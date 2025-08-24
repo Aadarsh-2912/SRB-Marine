@@ -155,6 +155,11 @@
   }
 }
 
+/* Features Animation */
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
 @keyframes connectingLine {
   0% {
     opacity: 0;

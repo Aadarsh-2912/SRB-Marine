@@ -27,8 +27,9 @@ const HomePage = () => {
   const [activeTab, setActiveTab] = useState(0);
   const [expandedFaq, setExpandedFaq] = useState(0);
 
-  // Scroll animation hook for Why Choose Us section
+  // Scroll animation hooks
   const { elementRef: whyChooseUsRef, isVisible: whyChooseUsVisible } = useScrollAnimation(0.2);
+  const { elementRef: featuresRef, isVisible: featuresVisible } = useScrollAnimation(0.2);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -127,22 +128,22 @@ description: 'Tied up with leading maritime companies worldwide, offering intern
 
  const features = [
 {
-icon: '/images/img_mask_group.svg',
+icon: '/images/ExpertTraining.png',
 title: 'Expert Training',
 description: 'Industry-aligned programs meeting international maritime standards.'
 },
 {
-icon: '/images/img_mask_group.svg',
+icon: '/images/GlobalPlacement.png',
 title: 'Global Placement',
 description: 'Worldwide job placement in merchant navy and cruise lines.'
 },
 {
-icon: '/images/img_mask_group.svg',
+icon: '/images/Documentation.png',
 title: 'Documentation',
 description: 'Complete assistance with seafarer documentation and certifications.'
 },
 {
-icon: '/images/img_mask_group.svg',
+icon: '/images/CareerSupport.png',
 title: 'Career Support',
 description: 'Lifelong guidance and support for your maritime career growth.'
 }
@@ -177,18 +178,16 @@ isExpanded: false
       {/* Video Background for Header */}
           <VideoBackground
       videoSrc="/videos/hero-vid.mp4"
-      fallbackImage="/images/img_mask_group.svg"
       coverHeader={true}
     >
         <div></div>
       </VideoBackground>
 
       {/* Hero Section */}
-             <VideoBackground
-        videoSrc="/videos/hero-vid.mp4"
-        fallbackImage="/images/img_mask_group.svg"
-        className="w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex items-center justify-center"
-      >
+                     <VideoBackground
+          videoSrc="/videos/hero-vid.mp4"
+          className="w-full min-h-screen px-4 sm:px-6 lg:px-8 py-12 lg:py-24 flex items-center justify-center"
+        >
                     <div className="w-full max-w-7xl mx-auto">
               <div className="flex flex-col items-center text-center gap-8 lg:gap-12">
              <div className="flex flex-col gap-6 lg:gap-12 w-full max-w-4xl">
@@ -228,7 +227,7 @@ We're not just a recruitment agency – we're a gateway to the world. SRB Marine
                  <div className="absolute top-80 left-0 lg:left-0 z-10 w-[180px] h-[180px] bg-global-1 rounded-full flex items-center justify-center p-4 shadow-xl circular-badge">
                    <CircularText
                      words={["Future", ", Our", "Mission", "your"]}
-                     icon="/images/img_vector.svg"
+                     icon="/SRB-Marine-1001.png"
                      radius={70}
                      fontSize={16}
                      className="w-full h-full"
@@ -491,13 +490,15 @@ Start Your Journey
       </section>
 
       {/* Video Tour Section */}
-      <section 
-        className="w-full bg-global-2 px-4 sm:px-6 lg:px-8 py-16 lg:py-32"
-        style={{ backgroundImage: 'url(/images/img_mask_group.svg)' }}
+            <section
+        className="w-full px-4 sm:px-6 lg:px-8 py-16 lg:py-32"
       >
         <div className="w-full max-w-7xl mx-auto">
           <div className="flex flex-col gap-12 lg:gap-16 items-center text-center">
-            <div className="flex flex-col gap-6">
+                          <div className="flex flex-col gap-6 items-center">
+                <div className="w-[94px] h-[94px] flex items-center justify-center">
+                  <img src="/SRB-Marine-1001.png" className="w-full h-full" alt="SRB Marine Logo" />
+                </div>
               <h2 className="text-3xl lg:text-4xl xl:text-5xl font-inter font-bold leading-tight capitalize text-global-5">
 Message from Our Founder
               </h2>
@@ -510,23 +511,27 @@ We don't just train people - we ignite aspirations. At SRB Marine, maritime exce
 </p>
 </div>
             </div>
-            <button className="w-[94px] h-[94px] flex items-center justify-center hover:opacity-80 transition-opacity">
-              <img src="/images/img_vector_white_a700_94x94.svg" className="w-full h-full" alt="play button" />
-            </button>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="w-full bg-global-5 px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+      <section ref={featuresRef} className="w-full bg-global-5 px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
         <div className="w-full max-w-7xl mx-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-28">
             {features.map((feature, index) => (
-              <div key={index} className="flex flex-col gap-5 items-center lg:items-start">
-                <div className="bg-global-2 rounded-lg">
+              <div 
+                key={index} 
+                className={`flex flex-col gap-5 items-center lg:items-start ${featuresVisible ? 'animate-fadeInUp' : 'opacity-0'}`}
+                style={{ 
+                  animationDelay: featuresVisible ? `${index * 200}ms` : '0ms', 
+                  animationFillMode: 'both'
+                }}
+              >
+                <div className="bg-teal-800 rounded-lg p-2">
                   <img 
                     src={feature.icon} 
-                    className="w-[64px] h-[58px]" 
+                    className="w-8 h-8" 
                     alt={feature.title} 
                   />
                 </div>

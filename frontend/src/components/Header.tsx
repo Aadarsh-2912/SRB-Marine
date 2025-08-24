@@ -28,7 +28,7 @@ const Header: React.FC = () => {
         </div>
       </div>
       {/* Navigation */}
-      <nav className={`py-2 ${location.pathname === '/' ? 'bg-transparent' : 'bg-gray-800'}`}>
+      <nav className={`py-2 ${location.pathname === '/' ? 'bg-transparent' : 'bg-gradient-to-r from-gray-800 via-gray-700 to-gray-900'}`}>
         <div className="max-w-7xl mx-auto px-7 flex justify-between items-center bg-teal-800 py-4 rounded-2xl">
           <div className="text-3xl font-bold">
             <Link to="/" className="hover:text-teal-400 transition-colors">

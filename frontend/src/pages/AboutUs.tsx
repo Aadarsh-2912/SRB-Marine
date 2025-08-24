@@ -173,7 +173,9 @@ const AboutUs: React.FC = () => {
                   animation: flagAnim ? 'flagUnroll 1.8s cubic-bezier(.4,2,.6,1) forwards' : undefined,
                   opacity: flagAnim ? 1 : 0
                 }}>
-                  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Random 1" className="object-cover w-full h-full" />
+                  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-teal-500 via-teal-800 to-teal-950">
+                    <img src="/SRB-Marine-1001.png" alt="SRB Marine Logo" className="w-42 h-42 object-contain" />
+                  </div>
                   <div style={{position:'absolute',top:0,left:0,right:0,height:'16px',background:'linear-gradient(to bottom,rgba(0,0,0,0.12),rgba(0,0,0,0))',opacity:flagAnim?0:1,transition:'opacity 0.5s'}}></div>
                 </div>
                 <div className={`overflow-hidden relative w-full h-[60vh] rounded-b-lg ${flagAnim ? '' : ''}`} style={{
