@@ -5,16 +5,18 @@ interface VideoBackgroundProps {
   fallbackImage?: string;
   className?: string;
   children: React.ReactNode;
+  coverHeader?: boolean;
 }
 
 const VideoBackground: React.FC<VideoBackgroundProps> = ({
   videoSrc,
   fallbackImage,
   className = '',
-  children
+  children,
+  coverHeader = false
 }) => {
   return (
-    <div className={`video-background ${className}`}>
+    <div className={`video-background ${coverHeader ? 'video-background-header' : ''} ${className}`}>
       {/* Video Background */}
       <video
         autoPlay
@@ -22,6 +24,7 @@ const VideoBackground: React.FC<VideoBackgroundProps> = ({
         muted
         playsInline
         poster={fallbackImage}
+        preload="auto"
       >
         <source src={videoSrc} type="video/mp4" />
         <source src={videoSrc.replace('.mp4', '.webm')} type="video/webm" />

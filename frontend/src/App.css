@@ -43,32 +43,47 @@
 /* Video Background Styles */
 .video-background {
   position: relative;
+  width: 100%;
+  height: 100vh;
   overflow: hidden;
 }
 
-.video-background video {
-  position: absolute;
+.video-background-header {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  z-index: -1;
+}
+
+.video-background video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
   object-fit: cover;
-  z-index: 0;
+  z-index: -2;
 }
 
 .video-background .overlay {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   background: rgba(0, 0, 0, 0.4);
-  z-index: 10;
+  z-index: -1;
 }
 
 .video-background .content {
   position: relative;
-  z-index: 20;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Ensure text is readable over video */
@@ -78,6 +93,8 @@
 .video-background p {
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
+
+
 
 /* Animated Card Styles */
 .animated-card {

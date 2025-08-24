@@ -10,7 +10,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className="bg-teal-800 text-white">
+    <header className="text-white">
       {/* Header Top */}
       <div className="py-2 text-xs text-teal-800" style={{ backgroundColor: '#EBF7F5' }}>
         <div className="max-w-6xl mx-auto px-5 flex justify-between items-center">
@@ -28,14 +28,14 @@ const Header: React.FC = () => {
         </div>
       </div>
       {/* Navigation */}
-      <nav className="py-4">
-        <div className="max-w-6xl mx-auto px-5 flex justify-between items-center">
-          <div className="text-2xl font-bold">
+      <nav className={`py-2 ${location.pathname === '/' ? 'bg-transparent' : 'bg-gray-800'}`}>
+        <div className="max-w-7xl mx-auto px-7 flex justify-between items-center bg-teal-800 py-4 rounded-2xl">
+          <div className="text-3xl font-bold">
             <Link to="/" className="hover:text-teal-400 transition-colors">
               SRB Marine
             </Link>
           </div>
-          <ul className="hidden md:flex space-x-8 text-sm">
+          <ul className="hidden md:flex space-x-8 text-4sm">
             <li>
               <Link 
                 to="/" 
@@ -70,7 +70,7 @@ const Header: React.FC = () => {
             </li>
           </ul>
           <div className="flex items-center space-x-4">
-            <button className="px-4 py-2 text-s hover:bg-white hover:text-teal-800 transition-all" onClick={() => navigate('/signup')}>
+            <button className="px-4 py-2 text-s hover:bg-white hover:text-teal-800 transition-all rounded-2xl" onClick={() => navigate('/signup')}>
               Exam Portal
             </button>
           </div>

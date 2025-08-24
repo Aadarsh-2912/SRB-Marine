@@ -57,7 +57,7 @@ const HeroLineComponent: React.FC<HeroLineComponentProps> = ({ className }) => {
 
   return (
     <div className={className ? className : "fixed top-0 left-0 w-screen bg-white p-0 m-0 overflow-x-hidden z-10 mt-24"}>
-      <div className="bg-black w-screen p-0 m-0">
+      <div className="bg-gray-800 w-screen p-0 m-0">
         <svg id="eFiUB30wLJj1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" shapeRendering="geometricPrecision" textRendering="geometricPrecision" width="100vw" height="600" style={{ display: "block" }}>
           {pathData.map((path, i) => (
             <path
