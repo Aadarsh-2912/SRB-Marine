@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import Footer from '../components/HomePage/HomeFooter';
 import HeroLine from '../components/HeroLine';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 
 const AboutUs: React.FC = () => {
@@ -12,6 +13,12 @@ const AboutUs: React.FC = () => {
   const [showMore, setShowMore] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
   const flagRef = useRef<HTMLDivElement>(null);
+  
+  // Scroll animation hooks
+  const { elementRef: founderRef, isVisible: founderVisible } = useScrollAnimation(0.2);
+  const { elementRef: careerRef, isVisible: careerVisible } = useScrollAnimation(0.2);
+  const { elementRef: cruiseRef, isVisible: cruiseVisible } = useScrollAnimation(0.2);
+  const { elementRef: coursesRef, isVisible: coursesVisible } = useScrollAnimation(0.2);
 
   useEffect(() => {
     const observer = new window.IntersectionObserver(
@@ -255,7 +262,7 @@ Our extensive network includes top maritime companies across the globe. We prior
         </section>
 
         {/* Leadership Section */}
-        <section className="py-20 bg-white">
+        <section ref={founderRef} className="py-20 bg-white">
           <div className="max-w-6xl mx-auto px-5">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
               <div>
@@ -264,7 +271,7 @@ Our extensive network includes top maritime companies across the globe. We prior
                   "From humble beginnings to international horizons, SRB Marine was born from a personal calling: to open doors that I once struggled to find myself. We don’t just train people—we ignite aspirations. At SRB Marine, maritime excellence is not just a goal; it's a mindset ingrained in every program and placement we facilitate. We are committed to fostering a new generation of skilled, confident, and globally-ready seafarers."
                 </p>
               </div>
-              <div className="grid grid-cols-3 gap-5">
+              <div className={`grid grid-cols-3 gap-5 ${founderVisible ? 'animate-fadeInRight' : 'opacity-0'}`}>
                 <div className="col-span-2 bg-gray-300 rounded-lg h-64"></div>
                 <div className="bg-gray-300 rounded-lg h-32"></div>
               </div>
@@ -273,14 +280,14 @@ Our extensive network includes top maritime companies across the globe. We prior
         </section>
 
         {/* Mission & Values Section */}
-        <section className="py-20 bg-gray-100">
+        <section ref={careerRef} className="py-20 bg-gray-100">
           <div className="max-w-6xl mx-auto px-5 space-y-16">
             {/* First Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div>
+              <div className={`${careerVisible ? 'animate-fadeInLeft' : 'opacity-0'}`}>
                 <div className="bg-gray-300 rounded-lg h-64 w-full"></div>
               </div>
-              <div>
+              <div className={`${careerVisible ? 'animate-fadeInRight' : 'opacity-0'}`}>
                 <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Career at Sea: Merchant Navy & Offshore</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
                   We specialize in placing skilled professionals across diverse maritime sectors. Our opportunities include roles on the main fleet (Tankers, Bulk Carriers, Containers, Cargo Vessels), offshore vessels (OSV, PSV, DP-I & II, Dredgers, etc.), and platform/rig positions. We handle all positions, ensuring seamless integration with Indian documents. Explore the vast horizons of a global seafaring career with SRB Marine.
@@ -290,10 +297,10 @@ Our extensive network includes top maritime companies across the globe. We prior
             
             {/* Second Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div className="lg:order-2">
+              <div className={`lg:order-2 ${careerVisible ? 'animate-fadeInRight' : 'opacity-0'}`}>
                 <div className="bg-gray-300 rounded-lg h-32 w-full"></div>
               </div>
-              <div className="lg:order-1">
+              <div className={`lg:order-1 ${careerVisible ? 'animate-fadeInLeft' : 'opacity-0'}`}>
                 <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Thriving Careers in Cruise & Hospitality</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
                   Dreaming of a career on luxury cruise liners? We recruit for a wide range of positions, welcoming candidates with backgrounds in hotel management, hospitality, airline cabin crew, front desk operations, and spa & wellness services. We assist with both Indian and Nepalese documents, providing end-to-end support from interview preparation to visa assistance and additional course guidance.
@@ -303,10 +310,10 @@ Our extensive network includes top maritime companies across the globe. We prior
 
             {/* Third Row */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-              <div>
+              <div className={`${careerVisible ? 'animate-fadeInLeft' : 'opacity-0'}`}>
                 <div className="bg-gray-300 rounded-lg h-64 w-full"></div>
               </div>
-              <div>
+              <div className={`${careerVisible ? 'animate-fadeInRight' : 'opacity-0'}`}>
                 <h2 className="text-5xl font-bold text-gray-800 mb-8 leading-tight">Maritime Courses & Documentation Support</h2>
                 <p className="text-gray-600 text-base leading-relaxed">
                   Navigating maritime certifications can be complex. We offer comprehensive assistance for seafarer documentation, including RPSL documentation, Watchkeeping, COP, and COC. Our expert team also provides guidance for COC exam preparation. Furthermore, we offer a range of accredited maritime courses tailored for 10th Pass, 12th Pass, and graduates, including Open CDC, G.P. Rating, Maritime Catering (CCMC), B.Sc. (Nautical Science), Diploma in Nautical Science, and Graduate Marine Engineer programs.
