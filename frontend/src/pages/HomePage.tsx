@@ -8,10 +8,13 @@ import TypewriterText from '../components/TypewriterText';
 import CounterAnimation from '../components/CounterAnimation';
 import AnimatedCard from '../components/AnimatedCard';
 import CircularText from '../components/CircularText';
+import ScrollToTop from '../components/ScrollToTop';
+import { useSidebar } from '../context/SidebarContext';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const { isSidebarOpen } = useSidebar();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -224,7 +227,7 @@ We're not just a recruitment agency – we're a gateway to the world. SRB Marine
             <div className="w-full lg:w-[54%] flex justify-center lg:justify-start">
               <div className="relative">
                 {/* Circular Badge */}
-                 <div className="absolute top-80 left-0 lg:left-0 z-10 w-[180px] h-[180px] bg-global-1 rounded-full flex items-center justify-center p-4 shadow-xl circular-badge">
+                 <div className="absolute top-[350px] sm:top-80 left-0 lg:left-0 z-10 w-[120px] h-[120px] sm:w-[150px] sm:h-[150px] md:w-[180px] md:h-[180px] bg-global-1 rounded-full flex items-center justify-center p-4 shadow-xl circular-badge">
                    <CircularText
                      words={["Future", ", Our", "Mission", "your"]}
                      icon="/SRB-Marine-1001.png"
@@ -731,6 +734,9 @@ Step Into Your Future with SRB Marine
 
       {/* Footer */}
       <Footer />
+      
+      {/* Scroll to Top Button */}
+      <ScrollToTop isSidebarOpen={isSidebarOpen} />
     </div>
   );
 };

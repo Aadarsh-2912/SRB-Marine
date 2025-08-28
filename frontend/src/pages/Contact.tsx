@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
 import HeroLine from '../components/HeroLine';
 import Footer from '../components/HomePage/HomeFooter';
+import ScrollToTop from '../components/ScrollToTop';
+import { useSidebar } from '../context/SidebarContext';
 
 const Contact: React.FC = () => {
+  const { isSidebarOpen } = useSidebar();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -66,14 +69,14 @@ const Contact: React.FC = () => {
     <div className="min-h-screen bg-gray-50 text-left">
 
       {/* Hero Section */}
-      <section className="text-white py-20 pb-32 relative overflow-hidden" style={{ backgroundColor: '#064D51' }}>
+      <section className="text-white py-0 pb-20 md:pb-40 relative overflow-hidden min-h-[40vh] md:min-h-[60vh] flex items-start -mt-20 pt-10 z-10" style={{ backgroundColor: '#064D51' }}>
         <HeroLine className="absolute left-0 right-0 top-0 w-full h-[300px] -mt-20 z-0" />
-        <div className="max-w-6xl mx-auto px-5 relative z-10 flex justify-between items-center">
+        <div className="max-w-6xl mx-auto px-10 relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center w-full mt-20 md:mt-32">
           <div>
-            <h1 className="text-6xl font-bold mb-5 text-left">Contact Us</h1>
+            <h1 className="text-4xl md:text-6xl font-bold mb-5 text-left">Contact Us</h1>
           </div>
-          <div className="flex items-center space-x-3 text-sm opacity-80">
-            <img src="/home.png" alt="Home" className="w-5 h-4 inline-block mr-1" />
+          <div className="flex items-center space-x-3 text-xs md:text-sm opacity-80 mt-4 md:mt-0">
+            <img src="/home.png" alt="Home" className="w-4 h-3 md:w-5 md:h-4 inline-block mr-1" />
             <span>HOME</span>
             <span>{'>'}</span>
             <span>CONTACT</span>
@@ -89,8 +92,8 @@ const Contact: React.FC = () => {
             <div className="animate-slideInLeft">
               <div className="mb-8">
                 <h6 className="text-red-500 text-xs font-bold tracking-wider mb-3 uppercase">CONTACT SRB MARINE</h6>
-                <h2 className="text-5xl font-bold text-gray-800 mb-6 leading-tight">Get In Touch With Our Experts</h2>
-                <p className="text-gray-600 text-base leading-relaxed mb-8">
+                <h2 className="text-3xl md:text-5xl font-bold text-gray-800 mb-6 leading-tight">Get In Touch With Our Experts</h2>
+                <p className="text-sm md:text-base text-gray-600 leading-relaxed mb-8">
                   Have questions about maritime careers, cruise opportunities, or our specialized training programs? Our dedicated team at SRB Marine & Overseas Education Services is ready to assist you. Reach out today to chart your course towards a successful global career in the maritime industry. Your journey begins with a conversation!
                 </p>
               </div>
@@ -99,17 +102,17 @@ const Contact: React.FC = () => {
               <div className="space-y-6 mb-8">
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
                   <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">HEAD OFFICE</h6>
-                  <p className="text-gray-800 font-semibold text-lg">SRB Marine Headquarters, Marine Drive, Mumbai, India</p>
+                  <p className="text-gray-800 font-semibold text-base md:text-lg">SRB Marine Headquarters, Marine Drive, Mumbai, India</p>
                 </div>
 
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
                   <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">PHONE SUPPORT</h6>
-                  <p className="text-gray-800 font-semibold text-lg">+91-98765 43210 (Mon-Sat, 9 AM - 6 PM IST)</p>
+                  <p className="text-gray-800 font-semibold text-base md:text-lg">+91-98765 43210 (Mon-Sat, 9 AM - 6 PM IST)</p>
                 </div>
 
                 <div className="transform hover:translate-x-2 transition-transform duration-300">
                   <h6 className="text-teal-600 text-xs font-bold tracking-wider mb-2 uppercase">EMAIL ASSISTANCE</h6>
-                  <p className="text-gray-800 font-semibold text-lg">info@srbmarine.com</p>
+                  <p className="text-gray-800 font-semibold text-base md:text-lg">info@srbmarine.com</p>
                 </div>
               </div>
 
@@ -135,8 +138,8 @@ const Contact: React.FC = () => {
 
               {/* Contact Form */}
               <div className="bg-gray-50 p-8 rounded-lg shadow-lg">
-                <h3 className="text-3xl font-bold text-gray-800 mb-4">Send Us Message</h3>
-                <p className="text-gray-600 text-sm mb-6">
+                <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Send Us Message</h3>
+                <p className="text-xs md:text-sm text-gray-600 mb-6">
                 Ready to embark on a new career? 
                 Fill out the form below, and our team will get back to you promptly to discuss your aspirations and how SRB Marine can help you achieve them.
                 </p>
@@ -211,6 +214,9 @@ const Contact: React.FC = () => {
       </main>
 
       <Footer />
+      
+      {/* Scroll to Top Button */}
+      <ScrollToTop isSidebarOpen={isSidebarOpen} />
 
       {/* Custom CSS for animations */}
       <style>{`

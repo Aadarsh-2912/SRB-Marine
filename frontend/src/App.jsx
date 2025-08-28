@@ -12,6 +12,7 @@ import LoginPage from './pages/Login';
 import ExamInstructionsPage from './pages/ExamInst';
 import ExamPage from './pages/ExamPage';
 import Submitted from './pages/Submitted';
+import { SidebarProvider } from './context/SidebarContext';
 
 // Protected Route Component
 const ProtectedRoute = ({ children, requiredSession, redirectTo = '/' }) => {
@@ -64,9 +65,11 @@ function AppContent() {
 
 function App() {
   return (
-    <Router>
-      <AppContent />
-    </Router>
+    <SidebarProvider>
+      <Router>
+        <AppContent />
+      </Router>
+    </SidebarProvider>
   )
 }
 

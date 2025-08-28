@@ -18,6 +18,22 @@ const CircularText: React.FC<CircularTextProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [rotation, setRotation] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check screen size for responsive scaling
+  useEffect(() => {
+    const checkScreenSize = () => {
+      setIsMobile(window.innerWidth < 768); // md breakpoint
+    };
+
+    checkScreenSize();
+    window.addEventListener('resize', checkScreenSize);
+    return () => window.removeEventListener('resize', checkScreenSize);
+  }, []);
+
+  // Calculate responsive values
+  const responsiveRadius = isMobile ? radius * 0.6 : radius; // 75% smaller on mobile
+  const responsiveFontSize = isMobile ? fontSize * 0.7 : fontSize; // 65% smaller on mobile
 
   // Intersection Observer for visibility
   useEffect(() => {
@@ -72,8 +88,8 @@ const CircularText: React.FC<CircularTextProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Set canvas size
-    const size = radius * 2 + 20;
+    // Set canvas size with responsive scaling
+    const size = responsiveRadius * 2 + 20;
     canvas.width = size;
     canvas.height = size;
 
@@ -95,8 +111,8 @@ const CircularText: React.FC<CircularTextProps> = ({
     
     characters.forEach((char, index) => {
       const angle = startAngle + (index * angleStep);
-      const x = centerX + radius * Math.cos(angle);
-      const y = centerY + radius * Math.sin(angle);
+      const x = centerX + responsiveRadius * Math.cos(angle);
+      const y = centerY + responsiveRadius * Math.sin(angle);
       
       ctx.save();
       ctx.translate(x, y);
@@ -107,7 +123,7 @@ const CircularText: React.FC<CircularTextProps> = ({
         ctx.rotate(Math.PI);
       }
       
-      ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+      ctx.font = `bold ${responsiveFontSize}px Inter, sans-serif`;
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -119,10 +135,20 @@ const CircularText: React.FC<CircularTextProps> = ({
       ctx.fillText(char, 0, 0);
       ctx.restore();
     });
-  }, [radius, fontSize, rotation]);
+  }, [responsiveRadius, responsiveFontSize, rotation]);
 
   return (
-    <div className={`relative ${className}`}>
+    <div 
+      className={`relative ${className}`} 
+      style={{ 
+        width: `${responsiveRadius * 2 + 20}px`, 
+        height: `${responsiveRadius * 2 + 20}px`,
+        minWidth: `${responsiveRadius * 2 + 20}px`,
+        minHeight: `${responsiveRadius * 2 + 20}px`,
+        maxWidth: `${responsiveRadius * 2 + 20}px`,
+        maxHeight: `${responsiveRadius * 2 + 20}px`
+      }}
+    >
       <canvas
         ref={canvasRef}
         className="absolute inset-0 w-full h-full circular-text-canvas"
@@ -133,7 +159,7 @@ const CircularText: React.FC<CircularTextProps> = ({
           <img 
             src={icon} 
             alt="icon" 
-            className="w-12 h-12 lg:w-16 lg:h-16"
+            className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16"
           />
         </div>
       )}
